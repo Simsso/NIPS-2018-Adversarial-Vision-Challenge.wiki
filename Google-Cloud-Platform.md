@@ -1,4 +1,4 @@
-# Google Cloud Platfrom: Products and Capability Analysis
+# Google Cloud Platform: Products and Capability Analysis
 ## Intro
 This section analyses the products and overall capabilities of Google Cloud Platform. It will cover all products, but delve into products, which could be more interesting for our specific use case. A profound objective analysis of GCP is required, due to the fact that a decision regarding choosing the deployment infrastructure has to be made soon, which will ultimately affect the future research.
 
