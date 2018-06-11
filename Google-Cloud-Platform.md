@@ -21,10 +21,12 @@ The evaluation of the model should start right after the validation. As the mode
 ### General
 All kind of information about the infrastructure (such as resource consumption), deployments, training, testing and evaluation should be saved. 
 
-
 ## Google Cloud Platform Products
 
 ### Compute Engine
 <img src="https://upload.wikimedia.org/wikipedia/en/1/18/Google_Compute_Engine_logo.png" width="100">
+
+* create VM instances of public or private images 
+* Docker Containers can be deployed and are launched automatically on available instances
 
 
