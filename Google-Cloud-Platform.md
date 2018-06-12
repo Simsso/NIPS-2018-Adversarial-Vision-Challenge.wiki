@@ -46,7 +46,7 @@ Please consider the comment of GCP before using VM instances to deploy Docker Co
 2. Specify the ```docker run```-command.
 3. Request Compute Engine to spin up an instance.
 4. Compute Engine creates the instance or an instance template with _Container-Optimized OS image_
-5. Compute Engine pulls the container image from the GCP container registry and starts it using the prespecified ```docker run``-command.
+5. Compute Engine pulls the container image from the GCP container registry and starts it using the prespecified ```docker run```-command.
 
 ![](https://cloud.google.com/compute/images/containers-gce-process.png)
 
