@@ -27,12 +27,18 @@ All kind of information about the infrastructure (such as resource consumption),
 <img src="https://upload.wikimedia.org/wikipedia/en/1/18/Google_Compute_Engine_logo.png" width="100">
 
 #### General Information
-* create VM instances of public or private images
-* own images can be uploaded to GCP and consumed instantly
+* Create VM instances of public or private images
+* Own images can be uploaded to GCP and consumed instantly
 * VM instances creation is very fast (ca. 15 secs for a full started instance [GCP at IO 2017](https://www.youtube.com/watch?v=RynMOvYdsCg))
-* each instance belongs to GCP project, a project can contain one or more instances
+* Each instance belongs to GCP project, a project can contain one or more instances
+* There are several _machine types_ one can chose from (up to 160 cores, 360 GB of RAM and GPUs)
 * By default each VM has a small persistent disk, which can be dynamically extended on need using different _storage options_
-* in General a GCP project can have up to five VPC (= Virtual Private Cloud) networks (literally the same as a VPN)
-* instances of the same network can directly communicate using the VPC, any other communication is done using the internet
+* In General a GCP project can have up to five VPC (= Virtual Private Cloud) networks (literally the same as a VPN)
+* Instances of the same network can directly communicate using the VPC, any other communication is done using the internet
 * It is possible to run Docker containers on VM instances. GCP takes care of all configuration and starting overhead. VM instances which run containers are treated like a normal instance. This kind of deployment allows the user to have full control over his underlying VM infrastructure. By creating so called instance groups, one is capable of autoscaling, rolling updates etc.
+
+Please consider the comment of GCP before using VM instances to deploy Docker Containers:
+> Running each microservice on a separate VM on Compute Engine could make the operating system overhead a significant part of your cost. Kubernetes Engine allows you to deploy multiple containers and groups of containers for each VM instance, which can lead to more efficient host VM utilization for microservices with a smaller footprint.
+
+##### Peek: Deploying Containers on VM instances in GCP Compute Engine
 
