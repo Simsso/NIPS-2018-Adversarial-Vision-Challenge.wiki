@@ -26,6 +26,7 @@ All kind of information about the infrastructure (such as resource consumption),
 ### Compute Engine
 <img src="https://upload.wikimedia.org/wikipedia/en/1/18/Google_Compute_Engine_logo.png" width="100">
 
+#### General Information
 * create VM instances of public or private images
 * own images can be uploaded to GCP and consumed instantly
 * VM instances creation is very fast (ca. 15 secs for a full started instance [GCP at IO 2017](https://www.youtube.com/watch?v=RynMOvYdsCg))
