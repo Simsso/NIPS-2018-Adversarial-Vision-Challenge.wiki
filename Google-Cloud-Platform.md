@@ -37,9 +37,6 @@ All kind of information about the infrastructure (such as resource consumption),
 * Instances of the same network can directly communicate using the VPC, any other communication is done using the internet
 * It is possible to run Docker containers on VM instances. GCP takes care of all configuration and starting overhead. VM instances which run containers are treated like a normal instance. This kind of deployment allows the user to have full control over his underlying VM infrastructure. By creating so called instance groups, one is capable of autoscaling, rolling updates etc.
 
-Please consider the comment of GCP before using VM instances to deploy Docker Containers:
-> Running each microservice on a separate VM on Compute Engine could make the operating system overhead a significant part of your cost. Kubernetes Engine allows you to deploy multiple containers and groups of containers for each VM instance, which can lead to more efficient host VM utilization for microservices with a smaller footprint.
-
 ##### Peek: Deploying Containers on VM instances in GCP Compute Engine
 
 1. Developers bundles application and all required libraries into Docker Image and upload it to the GCP Container Registry.
@@ -54,4 +51,21 @@ Please consider the comment of GCP before using VM instances to deploy Docker Co
 * Only one container for each VM instance
 * Only Container-Optimised OS Images
 * Not accessible using GCloud API
+
+Please consider the comment of GCP before using VM instances to deploy Docker Containers:
+> Running each microservice on a separate VM on Compute Engine could make the operating system overhead a significant part of your cost. Kubernetes Engine allows you to deploy multiple containers and groups of containers for each VM instance, which can lead to more efficient host VM utilization for microservices with a smaller footprint.
+
+### Container Engine
+<img src="https://cdn-images-1.medium.com/max/1200/1*5MnF7e5EvAgsJz35QyfNIA.png" width="100">
+
+* Reduces the overhead to setup a whole K8s cluster to zero by providing managed K8s clusters. User just deploys the cluster with a specific number of nodes/pods and configuration they want.
+* Specialised _hardware accelerators_ are generally available (in our case GPUs) and are managed automatically by the underlying infrastructure.
+* Fully configurable: User decides how much resources should be assigned to single node (containing pods), pods (containing group of containers)
+* Not only made for stateless application: Persistent storages can be dynamically added during runtime.
+* High availability: Due to automatic health check by K8s, crashed Containers can be restarted automatically.
+* Scalable: During high-load K8s can spin up new containers to catch all incoming request asap.
+* Secure: Configure one public exposing IP, all other communication is made in the VPC. This means that containers running in K8s can easily connect with services running in the same VPC.
+
+
+
 
