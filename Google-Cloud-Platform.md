@@ -61,6 +61,7 @@ Please consider the comment of GCP before using VM instances to deploy Docker Co
 * Reduces the overhead to setup a whole K8s cluster to zero by providing managed K8s clusters. User just deploys the cluster with a specific number of nodes/pods and configuration they want.
 * Specialised _hardware accelerators_ are generally available (in our case GPUs) and are managed automatically by the underlying infrastructure.
 * Fully configurable: User decides how much resources should be assigned to single node (containing pods), pods (containing group of containers)
+* The Container Engine works in full harmony with the Google Private Container Registry, where one can securely upload his Docker Images.
 * Not only made for stateless application: Persistent storages can be dynamically added during runtime.
 * High availability: Due to automatic health check by K8s, crashed Containers can be restarted automatically.
 * Scalable: During high-load K8s can spin up new containers to catch all incoming request asap.
