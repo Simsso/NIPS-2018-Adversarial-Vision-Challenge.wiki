@@ -26,7 +26,12 @@ All kind of information about the infrastructure (such as resource consumption),
 ### Compute Engine
 <img src="https://upload.wikimedia.org/wikipedia/en/1/18/Google_Compute_Engine_logo.png" width="100">
 
-* create VM instances of public or private images 
-* Docker Containers can be deployed and are launched automatically on available instances
-
+* create VM instances of public or private images
+* own images can be uploaded to GCP and consumed instantly
+* VM instances creation is very fast (ca. 15 secs for a full started instance [GCP at IO 2017](https://www.youtube.com/watch?v=RynMOvYdsCg))
+* each instance belongs to GCP project, a project can contain one or more instances
+* By default each VM has a small persistent disk, which can be dynamically extended on need using different _storage options_
+* in General a GCP project can have up to five VPC (= Virtual Private Cloud) networks (literally the same as a VPN)
+* instances of the same network can directly communicate using the VPC, any other communication is done using the internet
+* It is possible to run Docker containers on VM instances. GCP takes care of all configuration and starting overhead. VM instances which run containers are treated like a normal instance. This kind of deployment allows the user to have full control over his underlying VM infrastructure. By creating so called instance groups, one is capable of autoscaling, rolling updates etc.
 
