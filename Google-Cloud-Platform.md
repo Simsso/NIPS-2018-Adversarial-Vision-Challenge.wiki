@@ -58,7 +58,7 @@ Please consider the comment of GCP before using VM instances to deploy Docker Co
 ### Container Engine
 <img src="https://cdn-images-1.medium.com/max/1200/1*5MnF7e5EvAgsJz35QyfNIA.png" width="100">
 
-* Reduces the overhead to setup a whole K8s cluster to zero by providing managed K8s clusters. User just deploys the cluster with a specific number of nodes/pods and configuration they want.
+* Reduces the overhead to setup a whole K8s cluster to zero by providing managed K8s clusters. User just deploys the cluster with a specific number of nodes/pods and configuration they want. It consists of multiple Compute Engine instances, which are coupled together to a K8s Cluster.
 * Specialised _hardware accelerators_ are generally available (in our case GPUs) and are managed automatically by the underlying infrastructure.
 * Fully configurable: User decides how much resources should be assigned to single node (containing pods), pods (containing group of containers)
 * The Container Engine works in full harmony with the Google Private Container Registry, where one can securely upload his Docker Images.
@@ -66,7 +66,8 @@ Please consider the comment of GCP before using VM instances to deploy Docker Co
 * High availability: Due to automatic health check by K8s, crashed Containers can be restarted automatically.
 * Scalable: During high-load K8s can spin up new containers to catch all incoming request asap.
 * Secure: Configure one public exposing IP, all other communication is made in the VPC. This means that containers running in K8s can easily connect with services running in the same VPC.
-
+* Logging: Output of the Docker containers can be automatically persisted to a central data storage 
+* Monitoring: Using the so-called [Stackdriver API by GCP](https://cloud.google.com/monitoring/api/metrics_gcp#gcp-ml), one is able to collect in-depth information about metrics
 
 
 
