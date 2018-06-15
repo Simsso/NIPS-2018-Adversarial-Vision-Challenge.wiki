@@ -23,7 +23,7 @@ All kind of information about the infrastructure (such as resource consumption),
 
 ## Google Cloud Platform Products
 
-### Compute Engine
+### Google Compute Engine (GCE)
 <img src="https://upload.wikimedia.org/wikipedia/en/1/18/Google_Compute_Engine_logo.png" width="100">
 
 #### General Information
@@ -55,9 +55,10 @@ All kind of information about the infrastructure (such as resource consumption),
 Please consider the comment of GCP before using VM instances to deploy Docker Containers:
 > Running each microservice on a separate VM on Compute Engine could make the operating system overhead a significant part of your cost. Kubernetes Engine allows you to deploy multiple containers and groups of containers for each VM instance, which can lead to more efficient host VM utilization for microservices with a smaller footprint.
 
-### Container Engine
+### Google K8s Engine (GKE) (previously Google Container Engine)
 <img src="https://cdn-images-1.medium.com/max/1200/1*5MnF7e5EvAgsJz35QyfNIA.png" width="100">
 
+#### General about GKE
 * Reduces the overhead to setup a whole K8s cluster to zero by providing managed K8s clusters. User just deploys the cluster with a specific number of nodes/pods and configuration they want. It consists of multiple Compute Engine instances, which are coupled together to a K8s Cluster.
 * Specialised _hardware accelerators_ are generally available (in our case GPUs) and are managed automatically by the underlying infrastructure.
 * Fully configurable: User decides how much resources should be assigned to single node (containing pods), pods (containing group of containers)
@@ -67,7 +68,20 @@ Please consider the comment of GCP before using VM instances to deploy Docker Co
 * Scalable: During high-load K8s can spin up new containers to catch all incoming request asap.
 * Secure: Configure one public exposing IP, all other communication is made in the VPC. This means that containers running in K8s can easily connect with services running in the same VPC.
 * Logging: Output of the Docker containers can be automatically persisted to a central data storage 
-* Monitoring: Using the so-called [Stackdriver API by GCP](https://cloud.google.com/monitoring/api/metrics_gcp#gcp-ml), one is able to collect in-depth information about metrics
+* Monitoring: Using the so-called [Stackdriver API by GCP](https://cloud.google.com/monitoring/api/metrics_gcp#gcp-ml), one is able to collect in-depth metrics
+* K8s Master Nodes are automatically upgraded, once a stable and not breaking version is available
 
+#### K8s Cluster Architecture
+* Consists of (at least) one cluster master and several workers (aka nodes)
+* Master and nodes represent the whole K8s cluster. The containerized applications run on top of them.
+* The master represents the center of K8s control plane containing the unified endpoint mapping to the K8s API server, scheduler and core resource controllers.
+* The K8s API Server represents an endpoint where all interactions with the cluster is done. It can be directly accessed using HTTP, `kubectl` or the K8s cluster UI
+* A cluster master Lifecycle is managed while _creating_ and _deleting_ a K8s cluster
+* 
+
+### Container Builder
+
+
+### Container Registry
 
 
