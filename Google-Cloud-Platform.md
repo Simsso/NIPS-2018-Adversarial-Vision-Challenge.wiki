@@ -74,10 +74,17 @@ Please consider the comment of GCP before using VM instances to deploy Docker Co
 #### K8s Cluster Architecture
 * Consists of (at least) one cluster master and several workers (aka nodes)
 * Master and nodes represent the whole K8s cluster. The containerized applications run on top of them.
+
+##### K8s Master
 * The master represents the center of K8s control plane containing the unified endpoint mapping to the K8s API server, scheduler and core resource controllers.
-* The K8s API Server represents an endpoint where all interactions with the cluster is done. It can be directly accessed using HTTP, `kubectl` or the K8s cluster UI
-* A cluster master Lifecycle is managed while _creating_ and _deleting_ a K8s cluster
-* 
+* The cluster master is responsible for deciding what runs on all of the cluster's nodes. This can include scheduling workloads, like containerized applications, and managing the workloads' lifecycle, scaling, and upgrades.
+* The K8s API Server represents an endpoint where all interactions with the cluster is done from extern. It can be directly accessed using HTTP, `kubectl` or the K8s cluster UI. Furthermore all internal communications are handled by the Master K8s API Server, where internal components such as nodes act as clients. The K8s API server is the _single source of truth_ for the entire cluster.
+* A clusters master lifecycle is managed while _creating_ and _deleting_ a K8s cluster
+
+##### K8s Node
+* A typical cluster has one or more nodes, which are responsible for running your containerized applications (_GCP: workloads_). A K8s Master represents a node too.
+* Each node is an individual GCE VM instance and is fully managed by the K8s Master.
+
 
 ### Container Builder
 
