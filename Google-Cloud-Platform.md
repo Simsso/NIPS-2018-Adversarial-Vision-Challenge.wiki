@@ -84,6 +84,8 @@ Please consider the comment of GCP before using VM instances to deploy Docker Co
 ##### K8s Node
 * A typical cluster has one or more nodes, which are responsible for running your containerized applications (_GCP: workloads_). A K8s Master represents a node too.
 * Each node is an individual GCE VM instance and is fully managed by the K8s Master.
+* Each node runs a full environment to run Docker containers and the node agent `kubelet` (for communicating with the master)
+*
 
 
 ### Container Builder
