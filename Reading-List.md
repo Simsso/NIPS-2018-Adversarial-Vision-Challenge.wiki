@@ -9,6 +9,7 @@ It appears that reading the papers from last year's challenge will provide us wi
 * 🥇 **[Intriguing properties of neural networks](https://arxiv.org/abs/1312.6199)**
 * 🥈 **[MagNet](https://arxiv.org/abs/1705.09064)** (?) two-pronged defense against adversarial examples
 * 🥈 **[Distilling the knowledge in a neural network](https://arxiv.org/abs/1503.02531)
+* 🥈 **[Adversarial transformation networks](https://arxiv.org/pdf/1703.09387.pdf)** totally different kind of adversarial attack generation
 
 ## Code
 * 🥇 **2017 NIPS attack 1. place** targeted and un-targeted [Momentum](https://github.com/dongyp13/Non-Targeted-Adversarial-Attacks)
