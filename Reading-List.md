@@ -23,3 +23,4 @@ It appears that reading the papers from last year's challenge will provide us wi
 
 ## Guides
 * 🥇 **[Saving, loading, and serving TF models](https://www.tensorflow.org/programmers_guide/saved_model#save_and_restore_models)**
+* 🥉 **[TensorFlow Guide](https://github.com/vahidk/EffectiveTensorflow)
