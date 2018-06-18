@@ -6,8 +6,9 @@ It appears that reading the papers from last year's challenge will provide us wi
 * 🥉 **[Distillation as a defense](https://arxiv.org/pdf/1511.04508.pdf)**
 * 🥉 **[Efficient defenses against adversarial attacks](https://arxiv.org/pdf/1707.06728.pdf)**
 * 🥉 **[JPEG compression](https://arxiv.org/abs/1705.02900)** as a preprocessing step. In general, _non-fancy_ preprocessing might prove effective and we should have an open mind here.
-* 🥇 [Intriguing properties of neural networks](https://arxiv.org/abs/1312.6199)
+* 🥇 **[Intriguing properties of neural networks](https://arxiv.org/abs/1312.6199)**
 * 🥈 **[MagNet](https://arxiv.org/abs/1705.09064)** (?) two-pronged defense against adversarial examples
+* 🥈 **[Distilling the knowledge in a neural network](https://arxiv.org/abs/1503.02531)
 
 ## Code
 * 🥇 **2017 NIPS attack 1. place** targeted and un-targeted [Momentum](https://github.com/dongyp13/Non-Targeted-Adversarial-Attacks)
