@@ -19,7 +19,7 @@ It appears that reading the papers from last year's challenge will provide us wi
 
 ## Articles
 * 🥇  **[Adversarial Attacks and Defences for Convolutional Neural Networks](https://medium.com/onfido-tech/adversarial-attacks-and-defences-for-convolutional-neural-networks-66915ece52e7)** contains information about the attack that won NIPS 2017
-* 🥉 Goodfellow on **[adversarial example security research and future research directions] (http://www.iangoodfellow.com/slides/2018-05-24-DLS-notes.pdf)**
+* 🥉 Goodfellow on **[adversarial example security research and future research directions](http://www.iangoodfellow.com/slides/2018-05-24-DLS-notes.pdf)**
 
 ## Guides
 * 🥇 **[Saving, loading, and serving TF models](https://www.tensorflow.org/programmers_guide/saved_model#save_and_restore_models)**
