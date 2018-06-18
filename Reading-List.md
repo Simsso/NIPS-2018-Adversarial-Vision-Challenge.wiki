@@ -1,0 +1,22 @@
+It appears that reading the papers from last year's challenge will provide us with an _up-to-date_ overview. Also, these papers will contain references pointing to relevant base papers which we can read, if necessary. The medals indicate the priority of the link (all are relevant though).
+
+## Papers
+* 🥇 **2017 NIPS defense 1. place (winner)** [Defense against Adversarial Attacks Using High-Level Representation Guided Denoiser](https://arxiv.org/abs/1712.02976)
+* 🥈 **[One pixel attacks](https://arxiv.org/pdf/1710.08864.pdf)**
+* 🥉 **[Distillation as a defense](https://arxiv.org/pdf/1511.04508.pdf)**
+* 🥉 **[Efficient defenses against adversarial attacks](https://arxiv.org/pdf/1707.06728.pdf)**
+* 🥉 **[JPEG compression](https://arxiv.org/abs/1705.02900)** as a preprocessing step. In general, _non-fancy_ preprocessing might prove effective and we should have an open mind here.
+* 🥇 [Intriguing Properties of Neural Networks](https://arxiv.org/abs/1312.6199)
+
+## Code
+* 🥇 **2017 NIPS attack 1. place** targeted and un-targeted [Momentum](https://github.com/dongyp13/Non-Targeted-Adversarial-Attacks)
+* 🥈 **2017 NIPS defense 2. place** [Mitigating Adversarial Effects Through Randomization](https://github.com/cihangxie/NIPS2017_adv_challenge_defense) (TensorFlow)
+* 🥈 **2017 NIPS defense 3. place** [MMD](https://github.com/anlthms/nips-2017/tree/master/mmd) (TensorFlow)
+* 🥈 **2017 NIPS attack 2. place** targeted and un-targeted [Ensemble](https://github.com/sangxia/nips-2017-adversarial)
+
+## Articles
+* 🥇  **[Adversarial Attacks and Defences for Convolutional Neural Networks](https://medium.com/onfido-tech/adversarial-attacks-and-defences-for-convolutional-neural-networks-66915ece52e7)** contains information about the attack that won NIPS 2017
+* 🥉 Goodfellow on **[adversarial example security research and future research directions] (http://www.iangoodfellow.com/slides/2018-05-24-DLS-notes.pdf)**
+
+## Guides
+* 🥇 **[Saving, loading, and serving TF models](https://www.tensorflow.org/programmers_guide/saved_model#save_and_restore_models)**
