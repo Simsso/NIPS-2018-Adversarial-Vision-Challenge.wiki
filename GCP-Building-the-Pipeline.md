@@ -11,5 +11,5 @@ Let's setup up our build triggers for automatically building Docker images and p
 ### Problems during Build Trigger Setup
 * mirroring of repository fails
 
-_Solution:_
+_Solution:_ Retried many times.
 
