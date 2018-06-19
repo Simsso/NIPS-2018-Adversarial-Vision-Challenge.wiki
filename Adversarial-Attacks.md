@@ -7,3 +7,9 @@ Random search around a sample. We have to get a sense for the likelihood of hitt
 
 ## Fast Gradient Sign Method (FGSM)
 Target and un-targeted
+
+---
+
+## Weblinks
+* https://github.com/bethgelab/foolbox
+* https://github.com/tensorflow/cleverhans
