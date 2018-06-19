@@ -4,6 +4,6 @@
   * [Reading List](Reading-List)
 * **Infrastructure**
   * [GCP](Google-Cloud-Platform)
-  * [GCP: Building the Pipeline](GCP:-Building-the-Pipeline)
+  * [GCP](GCP:-Building-the-Pipeline)
 * **Misc**
   * [Repository Conventions](Repository-Conventions)
