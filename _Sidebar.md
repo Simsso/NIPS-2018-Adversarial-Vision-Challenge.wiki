@@ -1,7 +1,8 @@
 * **Machine Learning**
   * [Attacks](Adversarial-Attacks)
   * [Defenses](Defenses-Against-Adversarial-Attacks)
-  * [Reading List](Reading-List)
+  * [Evaluation](Evaluation)
+  * _[Reading List](Reading-List)_
 * **Infrastructure**
   * [GCP: Analysis](Google-Cloud-Platform)
   * [GCP: Building the Pipeline](GCP-Building-the-Pipeline)
