@@ -30,3 +30,10 @@ Absolutely needed, just as a basis to build on top of. [Video introduction by Go
 * [JPEG compression](https://arxiv.org/abs/1705.02900)
 * Auto-encoder
 * Median filter, averaging filter, gaussian (low-pass) filter
+
+## Activation Anomaly Detection
+Training a second network that takes the classifier's activations as an input and outputs whether the current sample is adversarial or not. Backpropagate the loss to play a min-max-game between classifier and adversarial-attack-detection network.
+
+## CNN Filter Encoding
+Feed the CNN filter outputs (multiple filters) into an auto-encoder and build following conv layers on top of the representation.
+![screen shot 2018-06-20 at 23 48 26](https://user-images.githubusercontent.com/6556307/41686470-84f605fa-74e4-11e8-9a1c-642aad536ef0.png)
