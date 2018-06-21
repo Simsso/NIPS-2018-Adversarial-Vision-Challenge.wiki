@@ -6,7 +6,7 @@ Derivative penalties regularize training with penalties for high first (and seco
 While [growing GANs](https://arxiv.org/pdf/1710.10196.pdf) have proven effective, it might be possible to transfer this method to CNNs, by growing filters of the CNN. That way the learned filters might be very different from _normal_ approaches and black-box attacks with transferred examples might fail. I have not seen any research that goes into this direction, but it might be something interesting to try.
 
 ## Fisher Information
-[Kirkpatrick et al (2017)] use the Fisher information matrix to determine the importance of every weight. This might be a helpful tool for network size size reduction, i.e. kernel removal or simplification of the dense head layers (prior to softmax).
+[Kirkpatrick et al (2017)](https://arxiv.org/abs/1612.00796) use the Fisher information matrix to determine the importance of every weight. This might be a helpful tool for network size size reduction, i.e. kernel removal or simplification of the dense head layers (prior to softmax).
 
 ## Adversarial Training
 Training the network with adversarial examples is a common practice. Absolutely needed, just as a basis to build on top of. However, it does not translate well to unseen attacks since it does not target the _actual_ problem of the network.
