@@ -6,3 +6,7 @@ Feed linear combinations of two inputs and check whether the classification arou
 This figure plots classification over linear combination between a "1" and a "0" sample from the training data. Our first experiments can be found [here](https://github.com/Simsso/NIPS-2018-Adversarial-Vision-Challenge/issues/4).
 
 Goodfellow is presenting a similar thing [here](https://youtu.be/CIfsB_EYsVI?t=19m50s) and shows that the classification will work just fine in most directions except for a few. Therefore, the linear combination method might not be efficient in terms of spotting vulnerabilities of a model.
+
+
+## Activations
+Plotting a histogram of activations and getting a sense for how they behave differently when feeding adversarial examples vs. normal samples.
