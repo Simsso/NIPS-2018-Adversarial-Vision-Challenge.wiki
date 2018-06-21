@@ -1,5 +1,5 @@
 ## Gradient Masking
-Derivative penalties regularize training with penalties for high first (and second) order derivatives with respect to input changes. The term was introduced [here](https://arxiv.org/abs/1602.02697). The loss function is extended by a regularization term that penalizes high gradients:
+Derivative penalties regularize training with penalties for high first (and second) order derivatives with respect to input changes. The term was introduced [here](https://arxiv.org/abs/1602.02697). The loss function is extended by a regularization term that penalizes high gradients:  
 ![l(\theta)=\lVert f_\theta(x)-y_\text{target}\rVert+\left\lVert\frac{\partial f_\theta(x)}{\partial x}\right\rVert](https://timodenk.com/api/tex2img/l(%5Ctheta)%3D%5ClVert%20f_%5Ctheta(x)-y_%5Ctext%7Btarget%7D%5CrVert%2B%5Cleft%5ClVert%5Cfrac%7B%5Cpartial%20f_%5Ctheta(x)%7D%7B%5Cpartial%20x%7D%5Cright%5CrVert?format=svg)
 
 ## Growing CNNs
