@@ -1,11 +1,9 @@
-## Linear Combinations
-Linear combinations of inputs (for evaluation). Determine the distance from an image (when linearly approaching an image of another class) of the first miss-classified input. Analyze how noisy the classifications along the line are.
-
 ## Gradient Masking
-Derivative penalties regularize training with penalities for high first and second order derivatives wrt input changes.
+Derivative penalties regularize training with penalties for high first (and second) order derivatives with respect to input changes. The term was introduced [here](https://arxiv.org/abs/1602.02697). The loss function is extended by a regularization term that penalizes high gradients:
+![l(\theta)=\lVert f_\theta(x)-y_\text{target}\rVert+\left\lVert\frac{\partial f_\theta(x)}{\partial x}\right\rVert](https://timodenk.com/api/tex2img/l(%5Ctheta)%3D%5ClVert%20f_%5Ctheta(x)-y_%5Ctext%7Btarget%7D%5CrVert%2B%5Cleft%5ClVert%5Cfrac%7B%5Cpartial%20f_%5Ctheta(x)%7D%7B%5Cpartial%20x%7D%5Cright%5CrVert?format=png)
 
 ## Growing CNNs
-Growing filters of the CNN, similiar to progressive growing of GANs. I have not seen any research that goes into this direction, but it might work. New filters would be faded in slowly.
+While [growing GANs](https://arxiv.org/pdf/1710.10196.pdf) have proven effective, it might be possible to transfer this method to CNNs, by growing filters of the CNN. That way the learned filters might be very different from _normal_ approaches and black-box attacks with transferred examples might fail. I have not seen any research that goes into this direction, but it might be something interesting to try.
 
 ## Fisher
 Fisher information matrix for network size reduction Overcoming catastrophic forgetting in neural networks. The matrix contains information on how relevant certain weights are for classification.
