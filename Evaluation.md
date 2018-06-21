@@ -10,3 +10,8 @@ Goodfellow is presenting a similar thing [here](https://youtu.be/CIfsB_EYsVI?t=1
 
 ## Activations
 Plotting a histogram of activations and getting a sense for how they behave differently when feeding adversarial examples vs. normal samples.
+
+
+## Plotting FGSM vs. Orthogonal Vector
+Plotting the classification in two dimensions, where the first is given by the [FGSM attack](Adversarial-Attacks#fast-gradient-sign-method-fgsm) and the second is orthogonal. A plot of that kind can be seen in the image below. The validation is being done based on what these individual plots look like. Ideally, after some regularization, there would not be these two, distinct halves anymore.  
+![screen shot 2018-06-21 at 13 50 18](https://user-images.githubusercontent.com/6556307/41717443-136c130e-755a-11e8-9bce-d33524f7de45.png)
