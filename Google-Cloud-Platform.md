@@ -1,15 +1,15 @@
 # Google Cloud Platform: Products and Capability Analysis
 ## Intro
-This section analyses the products and overall capabilities of Google Cloud Platform. It will cover all products, but delve into products, which could be more interesting for our specific use case. A profound objective analysis of GCP is required, due to the fact that a decision regarding choosing the deployment infrastructure has to be made soon, which will ultimately affect the future research.
+This section analyses the products and overall capabilities of Google Cloud Platform. It will cover all products, but delve into products, which could be more interesting for our specific use case. A profound objective analysis of GCP is required, because a decision regarding the choice the deployment infrastructure has to be made soon, which will ultimately affect future research.
 
 ## Our Use-Case
 _Attention: These requirements are general and not final!_
 
-The goal is to create and deliver a CNN-model, which is immune against adversarial examples generated using the delivered model and different attack methods. The process of creation of such a CNN-models includes beside programming the actual model using Python/Tensorflow, the training, testing and generating of scores.
+The goal is to create and deliver a CNN-model, which is immune against adversarial examples generated using the delivered model and different attack methods. The process of creation of such a CNN-models includes besides programming the actual model using Python/TensorFlow, the training, testing and generating of scores.
 
 ### Training
-Every given model has to be trained against the given dataset. Due to the fact there is currently no planning in using different datasets for different models, a single storage of all training jobs is sufficient. This single storage should have a reliable and fast connection to all training process and no problems with concurrent reads.
-The training represents the most time and computation consuming phase. As we expect fast response in generating final scores to leverage our capability to test new ideas instantly, each training process should be optimised in model and use GPUs to help achieve our expectations.
+Every given model has to be trained against the given dataset. Due to the fact there is currently no planning in using different datasets for different models, a single storage of all training jobs is sufficient. This single storage should have a reliable and fast connection to all training processes and no problems with concurrent reads.
+The training is the most time and computation consuming phase. As we expect fast response in generating final scores to leverage our capability to test new ideas instantly, each training process should be optimised in model and use GPUs to help achieve our goals.
 As we plan to train large number of models with different parameters, cost-functions and ideas, a streamlined parallelizable training process and monitoring of the training, testing and evaluation (generating scores) is urgently needed.
 
 ### Testing
@@ -35,21 +35,21 @@ All kind of information about the infrastructure (such as resource consumption),
 * By default each VM has a small persistent disk, which can be dynamically extended on need using different _storage options_
 * In General a GCP project can have up to five VPC (= Virtual Private Cloud) networks (literally the same as a VPN)
 * Instances of the same network can directly communicate using the VPC, any other communication is done using the internet
-* It is possible to run Docker containers on VM instances. GCP takes care of all configuration and starting overhead. VM instances which run containers are treated like a normal instance. This kind of deployment allows the user to have full control over his underlying VM infrastructure. By creating so called instance groups, one is capable of autoscaling, rolling updates etc.
+* It is possible to run Docker containers on VM instances. GCP takes care of all configuration and starting overhead. VM instances which run containers are treated like a normal instance. This kind of deployment allows the user to have full control over their underlying VM infrastructure. By creating so called instance groups, one is capable of autoscaling, rolling updates, etc.
 
 ##### Peek: Deploying Containers on VM instances in GCP Compute Engine
 
-1. Developers bundles application and all required libraries into Docker Image and upload it to the GCP Container Registry.
+1. Developers bundles application and all required libraries into Docker image and upload it to the GCP Container Registry.
 2. Specify the ```docker run```-command.
 3. Request Compute Engine to spin up an instance.
 4. Compute Engine creates the instance or an [instance template](https://cloud.google.com/compute/docs/instance-templates/) with _Container-Optimized OS image_
-5. Compute Engine pulls the container image from the GCP container registry and starts it using the prespecified ```docker run```-command.
+5. Compute Engine pulls the container image from the GCP container registry and starts it using the previously specified ```docker run```-command.
 
 ![](https://cloud.google.com/compute/images/containers-gce-process.png)
 
 ###### Limitations
 * Only one container for each VM instance
-* Only Container-Optimised OS Images
+* Only container-optimised OS images
 * Not accessible using GCloud API
 
 Please consider the comment of GCP before using VM instances to deploy Docker Containers:
@@ -62,11 +62,11 @@ Please consider the comment of GCP before using VM instances to deploy Docker Co
 * Reduces the overhead to setup a whole K8s cluster to zero by providing managed K8s clusters. User just deploys the cluster with a specific number of nodes/pods and configuration they want. It consists of multiple Compute Engine instances, which are coupled together to a K8s Cluster.
 * Specialised _hardware accelerators_ are generally available (in our case GPUs) and are managed automatically by the underlying infrastructure.
 * Fully configurable: User decides how much resources should be assigned to single node (containing pods), pods (containing group of containers)
-* The Container Engine works in full harmony with the Google Private Container Registry, where one can securely upload his Docker Images.
-* Not only made for stateless application: Persistent storages can be dynamically added during runtime.
+* The Container Engine works in full harmony with the Google Private Container Registry, where one can securely upload Docker Images.
+* Not only made for stateless applications: Persistent storages can be dynamically added during runtime.
 * High availability: Due to automatic health check by K8s, crashed Containers can be restarted automatically.
-* Scalable: During high-load K8s can spin up new containers to catch all incoming request asap.
-* Secure: Configure one public exposing IP, all other communication is made in the VPC. This means that containers running in K8s can easily connect with services running in the same VPC.
+* Scalable: During high-load K8s can spin up new containers to handle all incoming requests asap.
+* Secure: Configure one publicly exposed IP, all other communication is made in the VPC. This means containers running in K8s can easily connect with services running in the same VPC.
 * Logging: Output of the Docker containers can be automatically persisted to a central data storage 
 * Monitoring: Using the so-called [Stackdriver API by GCP](https://cloud.google.com/monitoring/api/metrics_gcp#gcp-ml), one is able to collect in-depth metrics
 * K8s Master Nodes are automatically upgraded, once a stable and not breaking version is available
@@ -78,11 +78,11 @@ Please consider the comment of GCP before using VM instances to deploy Docker Co
 ##### K8s Master
 * The master represents the center of K8s control plane containing the unified endpoint mapping to the K8s API server, scheduler and core resource controllers.
 * The cluster master is responsible for deciding what runs on all of the cluster's nodes. This can include scheduling workloads, like containerized applications, and managing the workloads' lifecycle, scaling, and upgrades.
-* The K8s API Server represents an endpoint where all interactions with the cluster is done from extern. It can be directly accessed using HTTP, `kubectl` or the K8s cluster UI. Furthermore all internal communications are handled by the Master K8s API Server, where internal components such as nodes act as clients. The K8s API server is the _single source of truth_ for the entire cluster.
-* A clusters master lifecycle is managed while _creating_ and _deleting_ a K8s cluster
+* The K8s API Server represents an endpoint where all interactions with the cluster is done from extern. It can be directly accessed using HTTP, `kubectl`, or the K8s cluster UI. Furthermore, all internal communication is being handled by the master K8s API server, where internal components such as nodes act as clients. The K8s API server is the _single source of truth_ for the entire cluster.
+* A cluster's master lifecycle is managed while _creating_ and _deleting_ a K8s cluster
 
 ##### K8s Node
-* A typical cluster has one or more nodes, which are responsible for running your containerized applications (_GCP: workloads_). A K8s Master represents a node too.
+* A typical cluster has one or more nodes, which are responsible for running containerized applications (_GCP: workloads_). A K8s Master represents a node too.
 * Each node is an individual GCE VM instance and is fully managed by the K8s Master.
 * Each node runs a full environment to run Docker containers and the node agent `kubelet` (for communicating with the master)
 *
