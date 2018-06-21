@@ -5,32 +5,27 @@ Derivative penalties regularize training with penalties for high first (and seco
 ## Growing CNNs
 While [growing GANs](https://arxiv.org/pdf/1710.10196.pdf) have proven effective, it might be possible to transfer this method to CNNs, by growing filters of the CNN. That way the learned filters might be very different from _normal_ approaches and black-box attacks with transferred examples might fail. I have not seen any research that goes into this direction, but it might be something interesting to try.
 
-## Fisher
-Fisher information matrix for network size reduction Overcoming catastrophic forgetting in neural networks. The matrix contains information on how relevant certain weights are for classification.
+## Fisher Information
+[Kirkpatrick et al (2017)] use the Fisher information matrix to determine the importance of every weight. This might be a helpful tool for network size size reduction, i.e. kernel removal or simplification of the dense head layers (prior to softmax).
 
-## Dropout, Weight Decay, ...
-Dropout on kernel level / additive noise to kernels of higher layers. This might be common already, we have to do research on that.
-
-## Activations
-Consider plotting a histogram of activations and getting a sense for how they behave differently when feeding adversarial examples. Clipping, leaky ReLu, ...
+## Adversarial Training
+Training the network with adversarial examples is a common practice. Absolutely needed, just as a basis to build on top of. However, it does not translate well to unseen attacks since it does not target the _actual_ problem of the network.
 
 ## Bounding-Boxes
 Approaches similar to bounding-box training. Use only a portion of the image.
 
 ## Stacked HGDs
-After training a HGD, train another HGD and put it in front of the "HGD-CNN" stack.
-
-## Adversarial Training
-Absolutely needed, just as a basis to build on top of. [Video introduction by Goodfellow](https://www.youtube.com/watch?v=CIfsB_EYsVI)
+After training a [High-level Guided Denoiser](https://arxiv.org/abs/1712.02976) (HGD), train another HGD and put it in front of the "HGD-CNN" stack.
 
 ## Preprocessing Based Methods
-* Guided Denoiser [Last year's winner](https://arxiv.org/abs/1712.02976)
+Apply preprocessing methods to the inputs before feeding them into the network.
+* Guided Denoiser ([last year's winner](https://arxiv.org/abs/1712.02976))
 * [JPEG compression](https://arxiv.org/abs/1705.02900)
 * Auto-encoder
 * Median filter, averaging filter, gaussian (low-pass) filter
 
 ## Activation Anomaly Detection
-Training a second network that takes the classifier's activations as an input and outputs whether the current sample is adversarial or not. Backpropagate the loss to play a min-max-game between classifier and adversarial-attack-detection network.
+Training a second network that takes the classifier's activations as an input and outputs whether the current sample is adversarial or not. Back-propagate the loss to play a min-max-game between classifier and adversarial-attack-detection network.
 
 ## CNN Filter Encoding
 Feed the CNN filter outputs (multiple filters) into an auto-encoder and build following conv layers on top of the representation.
