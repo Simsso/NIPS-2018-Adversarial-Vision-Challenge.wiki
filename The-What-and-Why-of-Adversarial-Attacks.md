@@ -10,6 +10,7 @@ _(feel free to move this somewhere else where it's more appropriate - just wante
 
 ## Where do they appear?
 * not just in CNNs, but also in logistic regression, SVMs, even in nearest neighbor algorithms
+* there are also fun adversarial examples for the human brain ([Pinna and Gregory, 2002](http://www.scholarpedia.org/article/Pinna_illusion))
 
 # Why do Adversarial Examples Exist?
 
@@ -59,3 +60,41 @@ _(feel free to move this somewhere else where it's more appropriate - just wante
 * when using the FGSM attack on these quadratic networks, you actually transform the image into another class 
    * ==> not technically an adversarial example
 * however: RBFs have very poor performance
+
+# Adversarial Attacks
+## Black Box Attacks
+* **basis**: cross-model and cross-dataset transferability
+* idea: attacker wants to fool a network that he has no information about (architecture, type, dataset, ...)
+* attack: 
+   1. train your own model mimicking target model 
+   2. create adversarial example for own model
+   3. deploy adversarial example against the target
+* in practice, about 70% of examples transfer cross-dataset
+
+## Enhancing Transfer with Ensembles
+* idea: use an ensemble of many different models in order to create adversarial examples (Liu et al. 2016)
+* => probability is almost 100% that the attack will be successful on another (target) model
+
+# Defenses
+
+### Defenses are very Hard
+* many failed attempts
+* regularization alone does not do the trick
+* even using a generative model is insufficient
+
+### Adversarial Training
+* neural nets can represent any function, but max-likelihood does not cause them to learn the right one
+* **idea**: train on adversarial examples
+   * works quite well (for FGSM attacks), but not for other, iterative attacks
+   * interesting effect: training on adversarial examples makes the classification task better (it can be seen as a kind of regularization)
+* these adversarially trained networks have the best empirical success rate
+
+### Virtual Adversarial Training
+* use unlabeled data: use model guess for an image, create adversarial perturbation intended to change the guess
+* idea of **semi-supervised training**: use labeled and unlabeled data
+
+### Why is Solving the Adversarial Problem so Interesting?
+* on the one hand, it prevents attackers from causing the network to make a wrong decision
+* but on the other hand, one could use it to design molecules, fast cars, new circuits, etc. 
+   * why? because then the attacks do not create adversarial examples that trick the network, but instead apply a perturbation to the input that "makes sense"
+   * example: use the blueprint of a car as input, train network to guess the car's speed, apply perturbation to the blueprint that increases the speed the network assigns to the blueprint => get a blueprint of a fast car instead of an adversarial example
