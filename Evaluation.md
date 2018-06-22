@@ -11,7 +11,7 @@ Plotting the classification in two dimensions, where the first is given by the [
 
 
 ## Layerwise Perturbation Graph
-The layerwise perturbation graph is an idea taken from [last year's winning defense paper](https://arxiv.org/pdf/1712.02976.pdf). For two inputs _x_ (normal image) and _x*_ (adversarial attack, generated from _x_), the graph plots the difference of activation outputs for every layer.
+The layerwise perturbation graph is an idea taken from [last year's winning defense paper](https://arxiv.org/pdf/1712.02976.pdf) ([GoogleBrain is also using it](https://ai.googleblog.com/2018/06/how-can-neural-network-similarity-help.html)). For two inputs _x_ (normal image) and _x*_ (adversarial attack, generated from _x_), the graph plots the difference of activation outputs for every layer.
 
 The "activation difference" for layer _l_ is defined as  
 ![E_l(x,x^*)=\frac{\lVert f_l(x)-f_l(x^*)\rVert}{\lVert f_l(x)\rVert}](https://timodenk.com/api/tex2img/E_l(x%2Cx%5E*)%3D%5Cfrac%7B%5ClVert%20f_l(x)-f_l(x%5E*)%5CrVert%7D%7B%5ClVert%20f_l(x)%5CrVert%7D?format=svg)
