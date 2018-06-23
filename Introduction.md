@@ -1,7 +1,5 @@
 Summary of a [lecture](https://www.youtube.com/watch?v=CIfsB_EYsVI) by Ian Goodfellow at Stanford University
 
-_(feel free to move this somewhere else where it's more appropriate - just wanted to jot down some notes while watching)_
-
 # What are Adversarial Examples?
 
 ## Definition
