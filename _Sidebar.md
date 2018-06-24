@@ -3,6 +3,7 @@
   * [Attacks](Adversarial-Attacks)
   * [Defenses](Defenses-Against-Adversarial-Attacks)
   * [Evaluation](Evaluation)
+  * [TensorFlow Cheat Sheet](TensorFlow-Cheat-Sheet)
   * _[Reading List](Reading-List)_
 * **Infrastructure**
   * [GCP: Analysis](Google-Cloud-Platform)
