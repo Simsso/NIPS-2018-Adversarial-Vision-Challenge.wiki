@@ -29,7 +29,7 @@
 
 ## Wiki
 * Knowledge base, i.e. formal content.
-* Should be updated to reflected the latest state.
+* Should be updated to reflect the latest state.
 
 ## Labels
 * Lowercase, dash-separated name.
