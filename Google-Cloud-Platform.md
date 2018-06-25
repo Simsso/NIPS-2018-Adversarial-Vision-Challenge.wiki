@@ -85,7 +85,16 @@ Please consider the comment of GCP before using VM instances to deploy Docker Co
 * A typical cluster has one or more nodes, which are responsible for running containerized applications (_GCP: workloads_). A K8s Master represents a node too.
 * Each node is an individual GCE VM instance and is fully managed by the K8s Master.
 * Each node runs a full environment to run Docker containers and the node agent `kubelet` (for communicating with the master)
-*
+
+##### K8s Pod
+* A pod is the smallest architectural unit in K8s, which is associated with a node. This means that pods run on K8s nodes.
+* Generally speaking each pod runs exactly one container such as a Docker container. But still there are advance use-cases, where multiple containers run in one pod, sharing resources and are treated as one entity by K8s master.
+* Each pod is automatically assigned to a unique IP address. Containers within a pod can communicate over `localhost` and share the given storage in the pod.
+* In general K8s creates replicas of a given pod for better availability, distribution of incoming workload and possibility to roll updates without shutting down your services.
+* K8s pods are one shot / ephemeral. This means, once a pod dies due to some unknown error K8s master deletes it without trying to fix the error and starts the same container again. This can be only done, due to microservice architecture, where applications do not have a state.
+
+> You can consider a Pod to be a self-contained, isolated "logical host" that contains the systemic needs of the application it serves.
+
 
 
 ### Container Builder
