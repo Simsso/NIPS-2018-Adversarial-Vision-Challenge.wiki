@@ -28,8 +28,39 @@ pip install tensorflow
 ``` 
 
 # TensorFlow Cookbook
-## Project Structure Conventions
-@Simsso
+## Project Structure
+The default TensorFlow project structure is listed below. Inspired by [MrGemy95/Tensorflow-Project-Template](https://github.com/MrGemy95/Tensorflow-Project-Template) and [Morgan's Medium post](https://blog.metaflow.fr/tensorflow-a-proposal-of-good-practices-for-files-folders-and-models-architecture-f23171501ae3). Created using [this](http://jsfiddle.net/WjAk9/7/embedded/result/) JSFiddle.
+```
+`-- project-name/
+    |-- .dockerignore
+    |-- .gitignore
+    |-- src/
+    |   |-- main.py
+    |   |-- data/
+    |   |   |-- data_set_name.py
+    |   |   `-- loader.sh
+    |   |-- model/
+    |   |   |-- cnn_3_layers.py
+    |   |   `-- rnn.py
+    |   |-- tests/
+    |   |-- trainer/
+    |   |   |-- sgd.py
+    |   |   `-- random_search.py
+    |   `-- util/
+    |       |-- logging.py
+    |       `-- linear_combination.py
+    |-- Dockerfile
+    |-- README.md
+    |-- requirements.txt
+    `-- start.sh
+```
+* **Project root** contains non-source files.
+* **`main.py`** starts the model. It may read flags, such as `--train` or `--inference` to distinguish modes of operation.
+* **`data`** contains data set related files. If needed, the `loader.sh` script downloads the data and stores it in `/tmp/data`. The Python file (`data_set_name.py`) provides this data to the other Python files. It also contains constants such as `INPUT_SIZE`.
+* **`model`** contains the ML model TF graph definitions. That includes the loss function(s).
+* **`test`** contains unit tests (if we ever happen to write any, for Python scripts).
+* **`trainer`** contains ways of training the model weights. The files include the model definition scripts and define a `train` function.
+* **`util`** contains utility functions, e.g. for logging.
 
 ## Basic Setup
 This is how basic TensorFlow code for a simple model is usually structured:
