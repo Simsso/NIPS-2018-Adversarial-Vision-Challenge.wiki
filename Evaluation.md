@@ -22,6 +22,10 @@ This is a plot from the source:
 Our fist experiments on the topic are being tracked in [#14](https://github.com/Simsso/NIPS-2018-Adversarial-Vision-Challenge/issues/14)
 
 
+## Influence Functions
+Paper [Understanding Black-box Predictions via Influence Functions](https://arxiv.org/abs/1703.04730). Using influence functions, the authors "trace a model's prediction through the learning algorithm and back to its training data, thereby identifying training points most responsible for a given prediction."
+
+
 ## Linear Combinations
 Feed linear combinations of two inputs and check whether the classification around the samples is correct. Determine the distance from an image (when linearly approaching an image of another class) of the first miss-classified input. Analyze how noisy the classifications along the line are.  
 ![image](https://user-images.githubusercontent.com/6556307/41473623-20b06d2a-70ba-11e8-9dd3-b75b50a7f54b.png)
