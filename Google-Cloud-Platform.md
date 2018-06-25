@@ -97,8 +97,8 @@ Please consider the comment of GCP before using VM instances to deploy Docker Co
 
 
 
-### Container Builder
-
+### Google Container Builder
+GCB is part of Google Container Registry, but due to it's advanced functionality it will explained as a standalone solution.
 
 ### Container Registry
 
