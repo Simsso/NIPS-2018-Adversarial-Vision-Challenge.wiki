@@ -98,8 +98,14 @@ Please consider the comment of GCP before using VM instances to deploy Docker Co
 
 
 ### Google Container Builder
-GCB is part of Google Container Registry, but due to it's advanced functionality it will explained as a standalone solution.
+GCB is part of Google Container Registry, but due to it's advanced functionality it will be explained as a standalone solution.
 
-### Container Registry
+* GCB is a service to build container images from several sources on GCP infrastructure
+* The main focus is on executable application, which can be imported directly into GCP from diverse platforms such as Github, GCS and Google Source Repositories
+* In GCB one can create a build config. Primarily a build config consists of multiple build steps, which are sequentially executed by GCP.
+* Each build step is either a build step provided by GCB, a community-driven build step or an own build step. One can think of a build step as an application, which runs in its own docker container and providing the tools to perform a specific task on your source code e.g. _mvn build_, _Docker build_, _.._ .
+* One can manually start a build process by using the _gcloud_ console or initiating a build using Google Container Build Triggers, which will be explained below. 
+ 
+### Google Container Registry
 
 
