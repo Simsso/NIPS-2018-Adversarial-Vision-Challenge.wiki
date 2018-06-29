@@ -20,6 +20,7 @@
 * Use labels.
 * Request reviews.
 * Add a description that summarizes the changes.
+* Only the person who has opened a PR is allowed to merge it.
 
 ## Issues
 * Naming convention: like book chapters (see PRs).
