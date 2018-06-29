@@ -3,7 +3,7 @@
 * The first letter of commit names is uppercase and verbs are in present tense.  
   Good: "Create input adapter", "Add boilerplate", "Remove .idea folder"  
   Bad: "Create Input Adapter", "Removed old code"
-* Commit names such as "Small changes" or "Fixes" are bad. If there are small changes, simply name them.
+* Commit names such as "Small changes" or "Fixes" are considered bad. If there are small changes, simply name them.
 
 ## Branches
 * `master` is write protected.
@@ -16,7 +16,7 @@
 * Should be named like book chapters.  
   Good: "Input Adapter", "Boilerplate Code"  
   Bad: "Added input adapter"
-* Should be squashed before merging. That way commits in a branch do not pollute the `master` commit history.
+* [Updated] Should be merged, rather than squashed or rebased. That way the entire version history is preserved.
 * Use labels.
 * Request reviews.
 * Add a description that summarizes the changes.
