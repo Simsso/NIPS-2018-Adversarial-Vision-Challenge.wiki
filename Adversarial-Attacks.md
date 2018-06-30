@@ -59,6 +59,7 @@ Here:
 
 ### Discussion
 More information: [ATN paper](https://arxiv.org/abs/1703.09387)
+
 ATNs generate a very different type of adversarial examples than gradient-based techniques such as FGSM. 
 As presented in the paper, this implies that it is necessary to train one network for each adversarial target-class. 
 
