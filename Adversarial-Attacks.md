@@ -3,6 +3,9 @@ Attacks can be transferred across models. That's a _requirement_ for black box a
 ## Random Search
 Random search around a sample. We have to get a sense for the likelihood of hitting an adversarial example with random search. If that's possible within a reasonable amount of time, it would help use to better validate the stability of a model because the gradient points only locally into the right direction but behind a hill on the other side there might be adversarial examples as well.
 
+## L-BFGS
+[Szegedy et al (2014)](https://arxiv.org/pdf/1312.6199.pdf)
+
 ## Fast Gradient Sign Method (FGSM)
 Finds an attack by computing the gradient of the loss with respect to the input. The input is altered according to this gradient. Introduced by [Goodfellow, Shlens, Szegedy (2014)](https://arxiv.org/pdf/1412.6572.pdf).
 
