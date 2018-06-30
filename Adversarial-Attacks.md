@@ -41,12 +41,26 @@ Compared to FGSM and I-FGSM, this method is more effective.
 Instead of applying the gradient on the input from some network to the input image like FGSM does it, the approach of Adversarial Transformation Networks (ATNs) is to train a separate (convolutional) neural network which produces adversarial images as outputs. 
 
 ### Architecture and Setup
-The loss function for the ATN is given by ... 
+An ATN is defined as a function
+
+![ATN network](https://timodenk.com/api/tex2img/g_%7Bf%2C%20%5Ctheta%7D%3A%20%5Cmathbf%7BX%7D%20%20%5Crightarrow%20%5Cmathbf%7BX%7D%2C%20x%20%5Cmapsto%20x'?format=svg), where f is the target network and ![theta](https://timodenk.com/api/tex2img/%5Ctheta?format=svg) are the network parameters. The goal is that x is very similar to x', but the classification by f is different: 
+
+![argmax_unequal](https://timodenk.com/api/tex2img/argmax%20f(x)%20%E2%89%A0%20argmax%20f(x')?format=svg)
+
+### Loss
+The loss function is given by
+
+![ATN loss](https://timodenk.com/api/tex2img/%5Cbeta%20L_%7B%5Cmathbf%7BX%7D%7D(g_%7Bf%2C%20%5Ctheta%7D(x_i)%2C%20x_i)%20%2B%20%5Calpha%20L_%7B%5Cmathbf%7BY%7D%7D(f(g_%7Bf%2C%20%5Ctheta%7D(x_i))%2C%20f(x_i))?format=svg)
+
+Here:
+* L_x is the standard L2-loss between the adversarial and clean images.
+* L_y is a bit more complex. Broadly speaking, it returns how well the probability distribution given by the target network f on the adversarial image matches an adversarial probability distribution (with the target class as highest probability and the other classes' order the same as on the clean image). Details are in the paper.
+* Alpha and Beta are just hyperparameters that determine the emphasis of L_x vs. L_y.
 
 ### Discussion
+More information: [ATN paper](https://arxiv.org/abs/1703.09387)
 ATNs generate a very different type of adversarial examples than gradient-based techniques such as FGSM. 
-As presented in the [paper](https://arxiv.org/abs/1703.09387), this implies that it is necessary to train one network for each adversarial target-class. 
-
+As presented in the paper, this implies that it is necessary to train one network for each adversarial target-class. 
 
 ---
 
