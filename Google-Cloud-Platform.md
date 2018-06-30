@@ -95,6 +95,7 @@ Please consider the comment of GCP before using VM instances to deploy Docker Co
 
 > You can consider a Pod to be a self-contained, isolated "logical host" that contains the systemic needs of the application it serves.
 
+### Google Container Registry
 
 
 ### Google Container Builder
@@ -102,10 +103,42 @@ GCB is part of Google Container Registry, but due to it's advanced functionality
 
 * GCB is a service to build container images from several sources on GCP infrastructure
 * The main focus is on executable application, which can be imported directly into GCP from diverse platforms such as Github, GCS and Google Source Repositories
-* In GCB one can create a build config. Primarily a build config consists of multiple build steps, which are sequentially executed by GCP.
+* In GCB one can use a build config. Primarily a build config consists of multiple build steps, which are sequentially executed by GCP.
 * Each build step is either a build step provided by GCB, a community-driven build step or an own build step. One can think of a build step as an application, which runs in its own docker container and providing the tools to perform a specific task on your source code e.g. _mvn build_, _Docker build_, _.._ .
-* One can manually start a build process by using the _gcloud_ console or initiating a build using Google Container Build Triggers, which will be explained below. 
- 
-### Google Container Registry
+* Beside a build config one can simply use a Dockerfile to specify the Docker image.
+* Build processes can be started by using the _gcloud_ console or initiating a build using Google Container Build Triggers.
+
+Example build config:
+```json
+{
+    "steps": [
+    {
+        "name": "gcr.io/cloud-builders/docker",
+        "args": ["build", "-t", "gcr.io/nips-2018-207619/$TAG_NAME", "deployment/$TAG_NAME/"],
+        "timeout": "500s"
+    },
+    {
+        "name": "gcr.io/cloud-builders/docker",
+        "args": ["push", "gcr.io/nips-2018-207619/$TAG_NAME"]
+    }
+    ]
+}
+```
+
+In the following example two separate build steps are sequentially executed:
+1. A Docker image is generated using a GCP-provided build step and using a Dockerfile located at `deployment/$TAG_NAME`. Furthermore it is tagged for later reuse. Environment variables such as `$TAG_NAME` are automatically injected by GCB during runtime.
+2. The previously generated image is now pushed to the Google Container Registry.
+
+### Google Container Build Triggers
+
+* Beside executing build steps manually by using _gcloud_- console, one can initiate automatic building of images using so called triggers.
+* Build triggers are the heart piece of Continues Delivery.
+Continues Delivery means that the amount of time spent in operations is reduced to a minimum. 
+1. Developer does a bugfix / implements a feature in a branch.
+2. Unit tests and integration tests are run for each commit.
+3. Developer creates a PR, which is also tested against the target branch.
+4. Once the target branch has reached a development status, the `Product Owner` tags the latest commit as new release in the release branch (Should include manual testing aka. e2e-testing).
+5. The pipeline is automatically triggered, executing all defined build steps e.g. testing the tagged commit again with all tests, stress tests, aliveness tests, measurements m.m.
+6. If defined as a build step, the pipeline can roll-out (deployment) the new given image on production, which should be stable enough. (Using GKE there is no down time, users won't even notice changes in the application)
 
 
