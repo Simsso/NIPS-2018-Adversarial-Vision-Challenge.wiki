@@ -131,13 +131,15 @@ In the following example two separate build steps are sequentially executed:
 
 ### Google Container Build Triggers
 
-* Beside executing build steps manually by using _gcloud_- console, one can initiate automatic building of images using so called triggers.
+* Beside executing build steps manually by using _gcloud_-console, one can initiate automatic building of images using so called triggers.
+* One can specify where (branch, global) and when (each commit, specified tag-name with regex) a specified build should be triggered. These rules are called triggers. GCP uses webhooks to detect these.
+* Please refer to [this](https://github.com/Simsso/NIPS-2018-Adversarial-Vision-Challenge/wiki/GCP-Building-the-Pipeline#setup-build-triggers) for an example on GCP.
 * Build triggers are the heart piece of Continues Delivery.
 Continues Delivery means that the amount of time spent in operations is reduced to a minimum. 
 1. Developer does a bugfix / implements a feature in a branch.
 2. Unit tests and integration tests are run for each commit.
 3. Developer creates a PR, which is also tested against the target branch.
-4. Once the target branch has reached a development status, the `Product Owner` tags the latest commit as new release in the release branch (Should include manual testing aka. e2e-testing).
+4. Once the target branch has reached a development status, the _Product Owner_ tags the latest commit as new release in the release branch (should include manual testing such as e2e-testing).
 5. The pipeline is automatically triggered, executing all defined build steps e.g. testing the tagged commit again with all tests, stress tests, aliveness tests, measurements m.m.
 6. If defined as a build step, the pipeline can roll-out (deployment) the new given image on production, which should be stable enough. (Using GKE there is no down time, users won't even notice changes in the application)
 
