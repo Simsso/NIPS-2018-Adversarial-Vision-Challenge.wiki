@@ -149,4 +149,18 @@ Continues Delivery means that the amount of time spent in operations is reduced 
 5. The pipeline is automatically triggered, executing all defined build steps e.g. testing the tagged commit again with all tests, stress tests, aliveness tests, measurements m.m.
 6. If defined as a build step, the pipeline can roll-out (deployment) the new given image on production, which should be stable enough. (Using GKE there is no down time, users won't even notice changes in the application)
 
+### Cloud Machine Learning Engine
+<img src="https://www.iotforall.com/wp-content/uploads/2018/01/google-cloud-ml-logo.png" width="100">
+
+* The ML Engine builds on top of GKE and enables developers to train machine learning models at scale
+* As ML Engine represents another abstraction layer, developers don't need to configure the underlying infrastructure as GCP completely takes the responsibility for this.
+> Cloud ML Engine manages the computing resources that your training job needs to run, so you can focus more on your model than on hardware configuration or resource management.
+* Trained models can be hosted directly using Cloud Machine Learning Engine.
+* Developers develop their _python trainers_ as it would be any other Tensorflow application with regard to some guidelines for the best ML Engine integration and make them accessible through GCS for the ML Engine.
+* Training Jobs are divided and run on multiple K8s Nodes. Specification regarding the deployment are predefined in the trainer by the developer. This includes e.g. number of instances, GPUs or amount of RAM.
+* Once a training fails or exits successfully, allocated resources are automatically freed up. Meaning no additional costs, due to forgotten VMs. 
+
+### Abstraction Level vs Control
+
+<img src="https://github.com/Simsso/NIPS-2018-Adversarial-Vision-Challenge/blob/deployment-pipeline-discussions/deployment/GCP-GKE-MLE-GCE-Abstraction.png" width="600">
 
