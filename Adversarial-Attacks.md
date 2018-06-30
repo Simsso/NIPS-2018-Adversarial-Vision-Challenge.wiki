@@ -57,7 +57,7 @@ The loss function is given by
 
 Here:
 * L_x is the standard L2-loss between the adversarial and clean images.
-* L_y is a bit more complex. Broadly speaking, it returns how well the probability distribution given by the target network f on the adversarial image matches an adversarial probability distribution (with the target class as highest probability and the other classes' order the same as on the clean image). Details are in the paper.
+* L_y is a bit more complex. Broadly speaking, it returns how well the probability distribution given by the target network f on the adversarial image matches an adversarial probability distribution (with the target class as highest probability and the other classes' order the same as on the clean image). The key idea is, not to use a one-hot encoding for the target probability distribution, but use the current _uncertainty_ of the model as a basis.
 * Alpha and Beta are just hyperparameters that determine the emphasis of L_x vs. L_y.
 
 ### Discussion
