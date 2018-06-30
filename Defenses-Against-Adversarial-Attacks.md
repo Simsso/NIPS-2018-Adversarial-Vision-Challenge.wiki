@@ -11,6 +11,8 @@ While [growing GANs](https://arxiv.org/pdf/1710.10196.pdf) have proven effective
 ## Adversarial Training
 Training the network with adversarial examples is a common practice. Absolutely needed, just as a basis to build on top of. However, it does not translate well to unseen attacks since it does not target the _actual_ problem of the network.
 
+Information on adversarial training can be found in [Kurakin, Goodfellow, Bengio (2017)](https://arxiv.org/pdf/1611.01236.pdf).
+
 ## Bounding-Boxes
 Approaches similar to bounding-box training. Use only a portion of the image.
 
