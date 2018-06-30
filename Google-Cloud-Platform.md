@@ -95,6 +95,8 @@ Please consider the comment of GCP before using VM instances to deploy Docker Co
 
 > You can consider a Pod to be a self-contained, isolated "logical host" that contains the systemic needs of the application it serves.
 
+<img src="https://github.com/Simsso/NIPS-2018-Adversarial-Vision-Challenge/blob/deployment-pipeline-discussions/deployment/K8s-Architecture.png" width="700">
+
 ### Google Container Registry
 
 
