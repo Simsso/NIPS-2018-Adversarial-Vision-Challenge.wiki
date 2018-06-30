@@ -43,7 +43,7 @@ Compared to FGSM and I-FGSM, this method is more effective.
 [Paper](https://arxiv.org/abs/1703.09387)
 
 ### The Basic Idea
-Instead of applying the gradient on the input from some network to the input image like FGSM does it, the approach of Adversarial Transformation Networks (ATNs) is to train a separate (convolutional) neural network which produces adversarial images as outputs. 
+Instead of applying the gradient on the input from some network to the input image like FGSM does it, the approach of Adversarial Transformation Networks (ATNs) is to train a separate (convolutional) neural network which produces adversarial images as outputs.  Transformations made by the ATN are not general; they are tied to the network it is trained to attack.
 
 ### Architecture and Setup
 An ATN is defined as a function
