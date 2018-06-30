@@ -11,6 +11,9 @@
 * Naming convention: Descriptive name, all lowercase, dashes to separate words.  
   Example: `terraform-config`
 * Branches are kept as an archive (no deletion), unless the commits have become entirely irrelevant.
+* Testing branches must have a branch name according to following rule:
+```<branch_name> := <name>'-testing'```
+* Testing branches have a lifetime of max. one week. The first commit in the branch reflects the creation time of the branch. If a testing branch is older than one, it can be deleted by everyone without any warning.
 
 ## Pull Requests
 * Should be named like book chapters.  
