@@ -39,6 +39,9 @@ Compared to FGSM and I-FGSM, this method is more effective.
 ![image](https://user-images.githubusercontent.com/6556307/42122060-494322ae-7c3c-11e8-9f93-879384597b17.png)  
 [Kurakin, Goodfellow, Bengio (2016)](https://arxiv.org/pdf/1607.02533.pdf)
 
+## JSMA
+[Paper](https://arxiv.org/abs/1511.07528)
+
 ## Adversarial Transformation Networks
 [Paper](https://arxiv.org/abs/1703.09387)
 
