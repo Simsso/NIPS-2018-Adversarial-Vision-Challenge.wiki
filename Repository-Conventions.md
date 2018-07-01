@@ -12,14 +12,14 @@
   Example: `terraform-config`
 * Branches are kept as an archive (no deletion), unless the commits have become entirely irrelevant.
 * Testing branches must have a branch name according to following rule:
-```<branch_name> := <name>'-testing'```
+```<branch_name> ::= 'testing-'<name>```
 * Testing branches have a lifetime of max. one week. The first commit in the branch reflects the creation time of the branch. If a testing branch is older than one week, it can be deleted by everyone without any warning.
 
 ## Pull Requests
 * Should be named like book chapters.  
   Good: "Input Adapter", "Boilerplate Code"  
   Bad: "Added input adapter"
-* [Updated] Should be merged, rather than squashed or rebased. That way the entire version history is preserved.
+* Should be merged, rather than squashed or rebased. That way the entire version history is preserved.
 * Use labels.
 * Request reviews.
 * Add a description that summarizes the changes.
