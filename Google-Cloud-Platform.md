@@ -98,6 +98,7 @@ Please consider the comment of GCP before using VM instances to deploy Docker Co
 <img src="https://github.com/Simsso/NIPS-2018-Adversarial-Vision-Challenge/blob/deployment-pipeline-discussions/deployment/K8s-Architecture.png" width="700">
 
 ### Google Container Registry
+<img src="https://avatars2.githubusercontent.com/u/21046548?s=400&v=4" width="100">
 
 * GCR is a private Docker image registry running on top of the GCP infrastructure.
 * It includes the Google Container Builder and Google Container Builder Triggers.
@@ -105,6 +106,8 @@ Please consider the comment of GCP before using VM instances to deploy Docker Co
 * Images pushed to GCR are available project-wide in GKE and GCE, cached in the given data-center for highspeed deployments.
 
 ### Google Container Builder
+<img src="https://www.blackducksoftware.com/sites/default/files/images/Google%20Container%20Builder.png" width="100">
+
 GCB is part of Google Container Registry, but due to it's advanced functionality it will be explained as a standalone solution.
 
 * GCB is a service to build container images from several sources on GCP infrastructure
