@@ -41,6 +41,7 @@ Compared to FGSM and I-FGSM, this method is more effective.
 
 ## JSMA
 [Paper](https://arxiv.org/abs/1511.07528)
+Train _n_ classifiers with the same architecture on the same data. Add the losses and perform gradient ascend on the loss wrt. the input. How long does it take on average to find an adversarial example.
 
 ## Adversarial Transformation Networks
 [Paper](https://arxiv.org/abs/1703.09387)
