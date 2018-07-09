@@ -72,6 +72,29 @@ As presented in the paper, this implies that it is necessary to train one networ
 
 > The transformations maintain the large, empty regions of the image. Unlike many previous studies in attacking classifiers, the addition of salt-and-pepper type noise did not appear
 
+## Momentum Iterative Gradient-Based Methods (NIPS 2017 attack winner)
+* [Paper](https://arxiv.org/abs/1710.06081)
+* [Code](https://github.com/dongyp13/Non-Targeted-Adversarial-Attacks)
+
+### The Basic Idea
+Instead of making only one gradient-step (FGSM) or many iterative but independent small steps (iterative FGSM), the idea here is to accumulate a velocity vector in the gradient direction of the loss across iterations.
+
+### Algorithm
+In the paper, the following pseudo-code is given:
+
+![MI-FGSM](https://user-images.githubusercontent.com/10894273/42461781-a02e1b52-83a1-11e8-8f3f-846f4fe37b54.png)
+
+This satisfies the L-infinity norm constraint (with maximum perturbation epsilon). As one can see, one accumulates the gradients in each iteration in g_t, weighted by a decay factor µ.
+
+### Discussion
+The results in the paper suggest that the MI-FGSM method boosts the success rates of adversarial examples. 
+
+The reason by which the authors try to explain this fact is that one-step based methods like FGSM assume a linear decision boundary in the input space. In practice though, this linearity assumption does not always hold, which limits the effectiveness of one-step approaches. While standard iterative methods of course solve this problem, they are - like neural network optimization in general - prone to being stuck at local maxima (of the loss function).
+
+Here, the momemtum-based approach might save the day, because it stabilizes update directions and may escape local maxima. 
+
+The authors further describe how they adapt their MI-FGSM attack for an ensemble of models. The gist is that they fuse the logit activation of the different models by a weighted sum. Details can be found in section 3.2 in the paper.
+
 ---
 
 ## Weblinks
