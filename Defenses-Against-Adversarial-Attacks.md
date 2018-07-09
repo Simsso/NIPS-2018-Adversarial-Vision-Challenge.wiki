@@ -37,5 +37,7 @@ Extension: Train a _detection network_ to predict the correct class labels based
 Feed the CNN filter outputs (multiple filters) into an auto-encoder and build following conv layers on top of the representation.
 ![screen shot 2018-06-20 at 23 48 26](https://user-images.githubusercontent.com/6556307/41686470-84f605fa-74e4-11e8-9a1c-642aad536ef0.png)
 
+Very comparable to the [Inception blocks](https://github.com/tensorflow/models/blob/master/research/inception/inception/slim/inception_model.py#L108), except our compression would be more aggressive (for instance n filters --> log_2 n filters) and we would place the 1x1 conv in one of the lowest layers (closest to input).
+
 ## Internal Binarization
 Enforce the encoded state after a layer to be _binarized_. Perhaps, this comes with robustness to small changes of the input.
