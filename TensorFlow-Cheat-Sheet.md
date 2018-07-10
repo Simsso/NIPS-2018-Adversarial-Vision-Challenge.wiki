@@ -106,4 +106,8 @@ with tf.Session() as session:
     accuracy = tf.reduce_mean(tf.square(y_val - y_predict))
 
     print("Accuracy on validation set: {:.4}%".format(accuracy * 100))
-``` 
+```
+
+### Links
+* [Gradient manipulation](https://stackoverflow.com/a/43948872)
+* [PReLU implementation](https://stackoverflow.com/a/40264459/3607984)
