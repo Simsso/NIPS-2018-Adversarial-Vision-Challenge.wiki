@@ -40,5 +40,7 @@ Feed the CNN filter outputs (multiple filters) into an auto-encoder and build fo
 
 Very comparable to the [Inception blocks](https://github.com/tensorflow/models/blob/master/research/inception/inception/slim/inception_model.py#L108), except our compression would be more aggressive (for instance n filters --> log_2 n filters) and we would place the 1x1 conv in one of the lowest layers (closest to input).
 
+Extension: Learn a priority mapping of where filters are fed forward and where they are dropped (weight map over the image for each filter, up-scaled using [resize_images](https://www.tensorflow.org/api_docs/python/tf/image/resize_images).
+
 ## Internal Binarization
 Enforce the encoded state after a layer to be _binarized_. Perhaps, this comes with robustness to small changes of the input.
