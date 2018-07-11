@@ -27,6 +27,7 @@ Apply preprocessing methods to the inputs before feeding them into the network.
 * [JPEG compression](https://arxiv.org/abs/1705.02900)
 * Auto-encoder
 * Median filter, averaging filter, gaussian (low-pass) filter
+* Input [dropout](https://arxiv.org/pdf/1207.0580.pdf), i.e. randomly setting a few pixels of the image to 0 (and up-scaling of the others)
 
 ## Activation Anomaly Detection
 Training a second network that takes the classifier's activations as an input and outputs whether the current sample is adversarial or not. Back-propagate the loss to play a min-max-game between classifier and adversarial-attack-detection network. Something like that has been done by Metzen et. al (2017) "[On Detecting Adversarial Perturbations](https://arxiv.org/abs/1702.04267)".
