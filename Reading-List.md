@@ -24,6 +24,7 @@ It appears that reading the papers from last year's challenge will provide us wi
 * 🥇  **[Adversarial Attacks and Defences for Convolutional Neural Networks](https://medium.com/onfido-tech/adversarial-attacks-and-defences-for-convolutional-neural-networks-66915ece52e7)** contains information about the attack that won NIPS 2017
 * 🥉 Goodfellow on **[adversarial example security research and future research directions](http://www.iangoodfellow.com/slides/2018-05-24-DLS-notes.pdf)**
 * 🥉 **[Feature visualization](https://distill.pub/2017/feature-visualization/)**
+* 🥉 **[Reading list for the NIPS 2018 Adversarial Vision Challenge](https://medium.com/@wielandbr/reading-list-for-the-nips-2018-adversarial-vision-challenge-63cbac345b2f)** by Wieland Brendel.
 
 ## Guides
 * 🥇 **[Saving, loading, and serving TF models](https://www.tensorflow.org/programmers_guide/saved_model#save_and_restore_models)**
