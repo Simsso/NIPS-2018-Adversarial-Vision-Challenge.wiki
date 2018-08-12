@@ -34,6 +34,8 @@ Training a second network that takes the classifier's activations as an input an
 
 Extension: Train a _detection network_ to predict the correct class labels based on the classifier's gradient, activations, and class output.
 
+[PCA-based detection](https://arxiv.org/abs/1608.00530)
+
 ## CNN Filter Encoding
 Feed the CNN filter outputs (multiple filters) into an auto-encoder and build following conv layers on top of the representation.
 ![screen shot 2018-06-20 at 23 48 26](https://user-images.githubusercontent.com/6556307/41686470-84f605fa-74e4-11e8-9a1c-642aad536ef0.png)
