@@ -46,3 +46,5 @@ Extension: Learn a priority mapping of where filters are fed forward and where t
 
 ## Internal Binarization
 Enforce the encoded state after a layer to be _binarized_. Perhaps, this comes with robustness to small changes of the input.
+
+Vector quantization as done in the [VQ-VAE](https://arxiv.org/abs/1711.00937) paper can be seen as a combination of filter compression and binarization.
