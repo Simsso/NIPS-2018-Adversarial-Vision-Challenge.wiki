@@ -3,6 +3,7 @@
   * [Attacks](Adversarial-Attacks)
   * [Defenses](Defenses-Against-Adversarial-Attacks)
   * [Evaluation](Evaluation)
+  * [Image Classifier](Image-Classifier)
   * [TensorFlow Cheat Sheet](TensorFlow-Cheat-Sheet)
   * [Reading List](Reading-List)
 * **Infrastructure**
