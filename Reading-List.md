@@ -10,6 +10,7 @@ It appears that reading the papers from last year's challenge will provide us wi
 * 🥈 **[MagNet](https://arxiv.org/abs/1705.09064)** (?) two-pronged defense against adversarial examples
 * 🥈 **[Distilling the knowledge in a neural network](https://arxiv.org/abs/1503.02531)**
 * 🥈 **[JSMA attack](https://arxiv.org/abs/1511.07528)** "The Limitations of Deep Learning in Adversarial Settings"
+* 🥈 **[Robustness Learning](https://arxiv.org/abs/1511.05432)**
 * 🥉 **[Distillation as a defense](https://arxiv.org/pdf/1511.04508.pdf)**
 * 🥉 **[Efficient defenses against adversarial attacks](https://arxiv.org/pdf/1707.06728.pdf)**
 * 🥉 **[JPEG compression](https://arxiv.org/abs/1705.02900)** as a preprocessing step. In general, _non-fancy_ preprocessing might prove effective and we should have an open mind here.
