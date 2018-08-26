@@ -11,3 +11,6 @@ This table contains the test accuracy of _noteworthy_ training runs.
 
 
 [1] Measurement was only taken on parts of the validation dataset (1k batch)
+
+### Related Work
+* [Stanford student paper](http://cs231n.stanford.edu/reports/2017/pdfs/928.pdf) (pre-trained Inception v3 on Tiny ImageNet)
