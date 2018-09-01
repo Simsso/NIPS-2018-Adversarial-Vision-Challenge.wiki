@@ -4,6 +4,7 @@ It appears that reading the papers from last year's challenge will provide us wi
 * 🥇 **2017 NIPS defense 1. place (winner)** [Defense against Adversarial Attacks Using High-Level Representation Guided Denoiser](https://arxiv.org/abs/1712.02976)
 * 🥇 **[Understanding Black-box Predictions via Influence Functions](https://arxiv.org/abs/1703.04730)**: Trace a model's prediction through the learning algorithm and back to its training data, thereby identifying training points most responsible for a given prediction.
 * 🥇 **[Adversarial transformation networks](https://arxiv.org/pdf/1703.09387.pdf)** totally different kind of adversarial attack generation
+* 🥈 **[Adversarial Logit Training](https://arxiv.org/abs/1803.06373)**
 * 🥈 **[On Detecting Adversarial Perturbations](https://arxiv.org/abs/1702.04267)** (related to our defense idea)
 * 🥈 **[Intriguing properties of neural networks](https://arxiv.org/abs/1312.6199)**
 * 🥈 **[One pixel attacks](https://arxiv.org/pdf/1710.08864.pdf)**
