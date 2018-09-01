@@ -18,6 +18,7 @@ Code at [TF models GitHub repo](https://github.com/tensorflow/models/tree/master
 It seems to be a reasonable approach to load the model weights and fine-tune.
 
 **Shell commands**  
+The code is not Python 3.6 compatible; Python 2.7 works.  
 Training from scratch
 ```shell
 python train.py --model_name="resnet_v2_50" --hparams="train_adv_method=clean" --dataset="tiny_imagenet" --dataset_image_size=64 --output_dir="./tmp/adv_train" --tiny_imagenet_data_dir="tiny-imagenet-tfrecord"
