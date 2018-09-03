@@ -40,7 +40,6 @@ Compared to FGSM and I-FGSM, this method is more effective.
 [Kurakin, Goodfellow, Bengio (2016)](https://arxiv.org/pdf/1607.02533.pdf)
 
 ## Projected Gradient Descent (PGD)
-_not to be confused with PDG (paper discussion group)_
 
 This defense has been proposed by Madry et al. (2017) in their paper [Towards Deep Learning Models Resistant to Adversarial Attacks](https://arxiv.org/abs/1706.06083). Explanation taken from [here](https://arxiv.org/abs/1803.06373):
 
