@@ -39,6 +39,13 @@ Compared to FGSM and I-FGSM, this method is more effective.
 ![image](https://user-images.githubusercontent.com/6556307/42122060-494322ae-7c3c-11e8-9f93-879384597b17.png)  
 [Kurakin, Goodfellow, Bengio (2016)](https://arxiv.org/pdf/1607.02533.pdf)
 
+## Projected Gradient Descent (PGD)
+_not to be confused with PDG (paper discussion group)_
+
+This defense has been proposed by Madry et al. (2017) in their paper [Towards Deep Learning Models Resistant to Adversarial Attacks](https://arxiv.org/abs/1706.06083). Explanation taken from [here](https://arxiv.org/abs/1803.06373):
+
+Initializing the search for an adversarial example at a random point within the allowed norm ball, then running several iterations of Least Likely Class (Kurakin et al., 2017; described [above](https://github.com/Simsso/NIPS-2018-Adversarial-Vision-Challenge/wiki/Adversarial-Attacks/_edit#least-likely-class)) to find an adversarial example.
+
 ## JSMA
 [Paper](https://arxiv.org/abs/1511.07528)
 Train _n_ classifiers with the same architecture on the same data. Add the losses and perform gradient ascend on the loss wrt. the input. How long does it take on average to find an adversarial example.
