@@ -47,6 +47,11 @@ Very comparable to the [Inception blocks](https://github.com/tensorflow/models/b
 
 Extension: Learn a priority mapping of where filters are fed forward and where they are dropped (weight map over the image for each filter, up-scaled using [resize_images](https://www.tensorflow.org/api_docs/python/tf/image/resize_images).
 
+## Mixup
+Suggested by Zhang et al. (2017) [mixup: Beyond Empirical Risk Minimization](https://arxiv.org/abs/1710.09412)
+
+Training with samples drawn from the linear interpolation of two data points (i.e. images and labels). Interpolation of both, images and labels.
+
 ## Internal Binarization
 Enforce the encoded state after a layer to be _binarized_. Perhaps, this comes with robustness to small changes of the input.
 
