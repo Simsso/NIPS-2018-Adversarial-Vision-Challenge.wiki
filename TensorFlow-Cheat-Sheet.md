@@ -34,7 +34,7 @@ The default TensorFlow project structure is listed below. Inspired by [MrGemy95/
 `-- project-name/
     |-- .dockerignore
     |-- .gitignore
-    |-- src/
+    |-- project_name/
     |   |-- main.py
     |   |-- data/
     |   |   |-- data_set_name.py
@@ -52,6 +52,7 @@ The default TensorFlow project structure is listed below. Inspired by [MrGemy95/
     |-- Dockerfile
     |-- README.md
     |-- requirements.txt
+    |-- setup.py
     `-- start.sh
 ```
 * **Project root** contains non-source files.
