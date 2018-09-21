@@ -167,13 +167,17 @@ At this step `cloud-builder.enc` (for accessing GCE from Terraform) and `nips-cl
 This steps uses `ubuntu` and executes a bash script (`deployment/create_gce_instance.sh`), which internally executes a series of commands and tools:
 
 1) Installs on the VM of the build pipeline _Terraform_
-2) Executes a Terraform Resource Plan (`deployment/terraform.tf`), which deploys on GCP a VM-Instance having 6 GB of RAM, a dedicated NVIDIA TESLA K80, 2 CORES and the base-image `nips-2018-adversarial-visionchallenge-base-image-large`. The GCE instance is named as follows `<FOLDER_NAME>-<VERSION>`, while `.` are replaced by `-` due to GCP.
+2) Executes a Terraform Resource Plan (`deployment/terraform.tf`), which deploys on GCP a VM-Instance having 6 GB of RAM, a dedicated NVIDIA TESLA K80, 2 Cores and the base-image `nips-2018-adversarial-visionchallenge-base-image-large`. The GCE instance is named as follows `<FOLDER_NAME>-<VERSION>`, while `.` are replaced by `-` due to GCP.
 3) Once the VM-Instance is created, Ansible is installed in the build pipeline.
 4) Afterwards `deployment/configure_gce_instance.sh` is run with the IP of the freshly created VM along with the name of the  previously pushed Docker Image.
 5) Ansible executes now on the passed VM-Instance the login to the GCR and runs the Docker Image, which starts the training.  
-
 
 _*Terraform*_: A tool to interact with infrastructure API such as GCP to create, delete and manage infrastructure resources. Resource Plan define the infrastructure to be executed as code.
 
 _*Ansible*_: A tool to interact with a fleet of bare-metal machines to configure them on application level at once. So-called Playbooks define a series of commands to be run on the bare-metal machines.
 
+### Training Process and Tensorboard
+
+Since the model can gather the bucket name from the environment variable passed into the Docker Image, it is capable of directly outputting any logs to a centralised GCS during the training. Logs of each training run can be found under `nips-2018-adversarial-vision-challenge-data/model_data/MODEL_NAME-VERSION`. Currently there is no Tensorboard during training runs in the container, due to the fact that we have a running instace at `tensorboard.buzzle.io:6006`. This instance has access to the bucket, where he can read all previous and multiple parallel running training runs at once.
+
+Once a training is finished the container is being quit. Currently there is no possibility to remove the VM-Instance! This means that one has to delete the VM by theirself to prevent costs! This issue will be addressed asap.
