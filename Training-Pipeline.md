@@ -163,3 +163,17 @@ In GCP one able to generate so-called `Service Accounts` for specific APIs and d
 At this step `cloud-builder.enc` (for accessing GCE from Terraform) and `nips-cloudbuilder.enc` (for accessing the created GCE Instance) are being encrypted. Since both files are not available in encrypted state. It does not represents a security issue.
 
 #### Step 3: Creating GCE Instance and Starting Training Process
+
+This steps uses `ubuntu` and executes a bash script (`deployment/create_gce_instance.sh`), which internally executes a series of commands and tools:
+
+1) Installs on the VM of the build pipeline _Terraform_
+2) Executes a Terraform Resource Plan (`deployment/terraform.tf`), which deploys on GCP a VM-Instance having 6 GB of RAM, a dedicated NVIDIA TESLA K80, 2 CORES and the base-image `nips-2018-adversarial-visionchallenge-base-image-large`. The GCE instance is named as follows `<FOLDER_NAME>-<VERSION>`, while `.` are replaced by `-` due to GCP.
+3) Once the VM-Instance is created, Ansible is installed in the build pipeline.
+4) Afterwards `deployment/configure_gce_instance.sh` is run with the IP of the freshly created VM along with the name of the  previously pushed Docker Image.
+5) Ansible executes now on the passed VM-Instance the login to the GCR and runs the Docker Image, which starts the training.  
+
+
+_*Terraform*_: A tool to interact with infrastructure API such as GCP to create, delete and manage infrastructure resources. Resource Plan define the infrastructure to be executed as code.
+
+_*Ansible*_: A tool to interact with a fleet of bare-metal machines to configure them on application level at once. So-called Playbooks define a series of commands to be run on the bare-metal machines.
+
