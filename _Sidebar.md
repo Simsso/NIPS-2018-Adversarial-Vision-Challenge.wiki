@@ -8,6 +8,6 @@
   * [Reading List](Reading-List)
 * **Infrastructure**
   * [Google Cloud Platform Analysis](Google-Cloud-Platform)
-  * [Training Pipeline](GCP-Building-the-Pipeline)
+  * [Training Pipeline](Training-Pipeline)
 * **Misc**
   * [Repository Conventions](Repository-Conventions)
