@@ -141,10 +141,25 @@ ENTRYPOINT ["/bin/bash", "-c", "./start.sh"]
 ```
 
 This Dockerfile can be located using the `FOLDER_NAME` specified in tags, which relates to the folder located at `models/`. Having a closer look at the Dockerfile shows, that at his step the model is being copied in the Docker Image and the entrypoint is set to a bash script called `start.sh`.
-Any other configurations such as `CUDA Drivers`, `NVIDIA Docker Runtime`, Access to Google Cloud Storage or `Tiny-Image-Net` has been already baked into `nips-tensorflow-base-image:latest` leading to high-cohesion and low coupling.
+Any other configurations such as `CUDA Toolkit`, `Tensorflow-GPU`, Access to Google Cloud Storage or `Tiny-Image-Net` has been already baked into `nips-tensorflow-base-image:latest` leading to high-cohesion and low coupling.
 
-After a successful build the Docker Image is pushed as `gcr.io/PROJECT_ID/FOLDER_NAME:VERSION` to GCR.
+After a successful build the Docker Image is pushed as `gcr.io/PROJECT_ID/FOLDER_NAME:VERSION` to GCR. 
+
+Now it could be consumed at this moment at any VM with a GPU, which has following preinstalled:
+
+- `Docker` - preconfigured for GCR
+- `NVIDIA Driver` - for accessing the GPU
+- `NVIDIA Docker Runtime` - for making GPU accessible through containers
+- `CUDA Toolkit` - required by Tensorflow
+
+Since the configuration of a VM in the build pipeline would take serious amount of time, we baked our own ubuntu image with those tools preinstalled. It is called `nips-2018-adversarial-visionchallenge-base-image-large` and accesible from Google ```Compute Engine > Images```.
 
 #### Step 2 and 3: Encrypting GCP Credentials
+
+While pushing Docker Images to GCR does not require additional permissions from the pipeline, the access to the Google Compute Engine does. Since the Docker Image should be deployed on an own VM Instance with a dedicated GPU access to the GCE API is required.
+
+In GCP one able to generate so-called `Service Accounts` for specific APIs and define explicit permission for the Service Account. Furthermore one is able to add global SSH-Keys, which will be inherited by every instance created on the GCP project.
+
+At this step `cloud-builder.enc` (for accessing GCE from Terraform) and `nips-cloudbuilder.enc` (for accessing the created GCE Instance) are being encrypted. Since both files are not available in encrypted state. It does not represents a security issue.
 
 #### Step 3: Creating GCE Instance and Starting Training Process
