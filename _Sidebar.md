@@ -9,5 +9,7 @@
 * **Infrastructure**
   * [Google Cloud Platform Analysis](Google-Cloud-Platform)
   * [Training Pipeline](Training-Pipeline)
+* **Challenge**
+  * [Submissions](Submissions)
 * **Misc**
   * [Repository Conventions](Repository-Conventions)
