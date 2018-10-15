@@ -5,6 +5,7 @@
   * [Evaluation](Evaluation)
   * [Image Classifier](Image-Classifier)
   * [TensorFlow Cheat Sheet](TensorFlow-Cheat-Sheet)
+  * [MATLAB Cheat Sheet](MATLAB-Cheat-Sheet)
   * [Reading List](Reading-List)
 * **Infrastructure**
   * [Google Cloud Platform Analysis](Google-Cloud-Platform)
