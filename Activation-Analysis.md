@@ -16,7 +16,7 @@ This wiki page contains information about the analysis of activations of a pre-t
 
 ### Compression Effects
 
-Compression of the activations after layer `xxx` (1) disabled, (2) with a random matrix, (3) a matrix computed using PCA. The PCA was computed on 5% of the randomly shuffled validation data.
+Compression of the activations after layer `xxx` (1) disabled, (2) with a random matrix, (3) a matrix computed using PCA. The PCA was computed on the training data.
 
 | Preceeding layer | Axis | Matrix shape | Mode | Validation accuracy [%] |
 | --- | --- | ---:| --- | ---:|
@@ -27,3 +27,6 @@ Compression of the activations after layer `xxx` (1) disabled, (2) with a random
 | `act2_first_conv` | Channels | 64x61 | (2) | 61.7200 |
 | `act2_first_conv` | Channels | 64x64 | (3) | 72.0400 |
 | `act2_first_conv` | Channels | 64x63 | (3) | 60.8800 |
+| `act5_block3` | All | 4096x4096 | (3) | stalled |
+| `act5_block3` | All | 4096x4000 | (3) | stalled |
+| `act5_block3` | All | 4096x2048 | (3) | stalled |
