@@ -28,8 +28,8 @@ Compression of the activations after layer `xxx` (1) disabled, (2) with a random
 | `act2_first_conv` | Channels | 64x64 | (3) | _72.04_ |
 | `act2_first_conv` | Channels | 64x63 | (3) | 60.88 |
 | `act5_block3` | All | 4096x4096 | (3) | 72.04 |
-| `act5_block3` | All | 4096x3968 | (3) | stalled |
-| `act5_block3` | All | 4096x3840 | (3) | running |
+| `act5_block3` | All | 4096x3968 | (3) | running |
+| `act5_block3` | All | 4096x3840 | (3) | 70.71 |
 | `act5_block3` | All | 4096x3584 | (3) | 68.72 |
 | `act5_block3` | All | 4096x2048 | (3) | 47.40 |
 
