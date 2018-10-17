@@ -4,6 +4,7 @@
   * [Defenses](Defenses-Against-Adversarial-Attacks)
   * [Evaluation](Evaluation)
   * [Image Classifier](Image-Classifier)
+  * [Activation Analysis](Activation-Analysis)
   * [TensorFlow Cheat Sheet](TensorFlow-Cheat-Sheet)
   * [MATLAB Cheat Sheet](MATLAB-Cheat-Sheet)
   * [Reading List](Reading-List)
