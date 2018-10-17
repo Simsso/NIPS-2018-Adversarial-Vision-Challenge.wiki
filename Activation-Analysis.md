@@ -18,5 +18,6 @@ This wiki page contains information about the analysis of activations of a pre-t
 
 Compression of the activations after layer `xxx` (1) disabled, (2) with a random matrix, (3) a matrix computed using PCA. The PCA was computed on 5% of the randomly shuffled validation data.
 
-| Preceeding layer | Matrix shape | Mode | Validation accuracy |
+| Preceeding layer | Matrix shape | Mode | Validation accuracy [%] |
 | --- | ---:| --- | ---:|
+| - | - | 1 | 72.04 |
