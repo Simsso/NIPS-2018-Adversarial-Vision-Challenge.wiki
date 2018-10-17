@@ -20,15 +20,15 @@ Compression of the activations after layer `xxx` (1) disabled, (2) with a random
 
 | Preceeding layer | Axis | Matrix shape | Mode | Validation accuracy [%] |
 | --- | --- | ---:| --- | ---:|
-| - | - | - | (1) | _72.04xx_ |
-| `act2_first_conv` | Channels | 64x64 | (2) | _72.0400_ |
-| `act2_first_conv` | Channels | 64x63 | (2) | 72.6000 |
-| `act2_first_conv` | Channels | 64x62 | (2) | 61.6800 |
-| `act2_first_conv` | Channels | 64x61 | (2) | 61.7200 |
-| `act2_first_conv` | Channels | 64x64 | (3) | _72.0400_ |
-| `act2_first_conv` | Channels | 64x63 | (3) | 60.8800 |
-| `act5_block3` | All | 4096x4096 | (3) | 72.0400 |
-| `act5_block3` | All | 4096x4000 | (3) | running |
-| `act5_block3` | All | 4096x2048 | (3) | stalled |
+| - | - | - | (1) | _72.04_ |
+| `act2_first_conv` | Channels | 64x64 | (2) | _72.04_ |
+| `act2_first_conv` | Channels | 64x63 | (2) | 72.60 |
+| `act2_first_conv` | Channels | 64x62 | (2) | 61.68 |
+| `act2_first_conv` | Channels | 64x61 | (2) | 61.72 |
+| `act2_first_conv` | Channels | 64x64 | (3) | _72.04_ |
+| `act2_first_conv` | Channels | 64x63 | (3) | 60.88 |
+| `act5_block3` | All | 4096x4096 | (3) | 72.04 |
+| `act5_block3` | All | 4096x3584 | (3) | stalled |
+| `act5_block3` | All | 4096x2048 | (3) | 47.40 |
 
 Explanations: Italic accuracies are expected to match the baseline (1).
