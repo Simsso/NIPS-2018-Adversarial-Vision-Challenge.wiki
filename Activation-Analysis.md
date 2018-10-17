@@ -12,3 +12,11 @@ This wiki page contains information about the analysis of activations of a pre-t
 | 6 | `act6_block4` | 2x2x2048 |  |
 | 7 | `act7_norm` | 2x2x2048 |  |
 | 8 | `act8_pool` | 200 | Logits |
+
+
+### Compression Effects
+
+Compression of the activations after layer `xxx` (1) disabled, (2) with a random matrix, (3) a matrix computed using PCA. The PCA was computed on 5% of the randomly shuffled validation data.
+
+| Preceeding layer | Matrix shape | Mode | Validation accuracy |
+| --- | ---:| --- | ---:|
