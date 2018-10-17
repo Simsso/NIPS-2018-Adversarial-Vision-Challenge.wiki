@@ -3,7 +3,7 @@ This wiki page contains information about the analysis of activations of a pre-t
 ### Overview
 
 | # | Name | Shape | Size | Description |
-| ---:| --- | --- | --- |
+| ---:| --- | ---:| ---:| --- |
 | 1 | `act1_input` | 64x64x3 | 12,288 | Input images |
 | 2 | `act2_first_conv` | 16x16x64 | 16,384 |  |
 | 3 | `act3_block1` | 8x8x256 | 16,384 |  |
