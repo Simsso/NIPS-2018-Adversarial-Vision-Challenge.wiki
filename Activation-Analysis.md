@@ -1,0 +1,14 @@
+This wiki page contains information about the analysis of activations of a pre-trained ALP-ResNet.
+
+### Overview
+
+| # | Name | Shape | Description |
+| ---:| --- | --- | --- |
+| 1 | `act1_input` | 64x64x3 | Input images |
+| 2 | `act2_first_conv` | 16x16x64 |  |
+| 3 | `act3_block1` | 8x8x256 |  |
+| 4 | `act4_block2` | 4x4x512 |  |
+| 5 | `act5_block3` | 2x2x1024 |  |
+| 6 | `act6_block4` | 2x2x2048 |  |
+| 7 | `act7_norm` | 2x2x2048 |  |
+| 8 | `act8_pool` | 200 | Logits |
