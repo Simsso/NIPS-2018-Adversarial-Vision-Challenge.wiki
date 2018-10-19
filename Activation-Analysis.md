@@ -29,8 +29,9 @@ Compression of the activations after layer `xxx` (1) disabled, (2) with a random
 | `act2_first_conv` | Channels | 64x63 | (3) | 60.88 |
 | `act5_block3` | All | 4096x4096 | (3) | _72.04_ |
 | `act5_block3` | All | 4096x3968 | (3) | ~~71.54~~ 71.65 |
-| `act5_block3` | All | 4096x3840 | (3) | ~~70.71~~ |
-| `act5_block3` | All | 4096x3584 | (3) | ~~68.72~~ |
-| `act5_block3` | All | 4096x2048 | (3) | ~~47.40~~ |
+| `act5_block3` | All | 4096x3840 | (3) | ~~70.71~~ 71.47 |
+| `act5_block3` | All | 4096x3584 | (3) | ~~68.72~~ 70.00 |
+| `act5_block3` | All | 4096x3072 | (3) | 65.87 |
+| `act5_block3` | All | 4096x2048 | (3) | ~~47.40~~ 46.60 |
 
 Explanations: Italic accuracies are expected to match the baseline (1).
