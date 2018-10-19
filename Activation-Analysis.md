@@ -31,6 +31,7 @@ Compression of the activations after layer `xxx` (1) disabled, (2) with a random
 | `act5_block3` | All | 4096x3968 | (3) | ~~71.54~~ 71.65 |
 | `act5_block3` | All | 4096x3840 | (3) | ~~70.71~~ 71.47 |
 | `act5_block3` | All | 4096x3584 | (3) | ~~68.72~~ 70.00 |
+| `act5_block3` | All | 4096x3328 | (3) | 67.64 |
 | `act5_block3` | All | 4096x3072 | (3) | 65.87 |
 | `act5_block3` | All | 4096x2048 | (3) | ~~47.40~~ 46.60 |
 
