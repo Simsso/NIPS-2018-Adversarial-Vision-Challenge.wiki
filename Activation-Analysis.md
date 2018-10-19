@@ -34,5 +34,6 @@ Compression of the activations after layer `xxx` (1) disabled, (2) with a random
 | `act5_block3` | All | 4096x3328 | (3) | 67.64 |
 | `act5_block3` | All | 4096x3072 | (3) | 65.87 |
 | `act5_block3` | All | 4096x2048 | (3) | ~~47.40~~ 46.60 |
+| `act5_block3` | All | 4096x1024 | (3) | 8.86 |
 
 Explanations: Italic accuracies are expected to match the baseline (1).
