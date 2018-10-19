@@ -30,3 +30,17 @@ python eval.py --train_dir=./tmp/adv_train --trainable_scopes="resnet_v2_50/logi
 
 ## Related Work
 * [Stanford student paper](http://cs231n.stanford.edu/reports/2017/pdfs/928.pdf) (pre-trained Inception v3 on Tiny ImageNet)
+
+
+## ResNet with Trainable VQ-Layers
+
+We have conducted several experiments with trainable vector quantization (VQ) layers in the ResNet with ALP weights. Trainable VQ-layers learn their embedding space with gradient descent on the loss surface induced by three components: alpha, beta, and coulomb loss.
+
+The three losses have the following effects (intuitively):
+* alpha: moves embedding space vectors closer to the inputs that were projected onto them
+* beta: moves all embedding space vectors towards the _mass_ of inputs
+* coulomb: discourages embedding space vectors to be close to each other
+
+The three hyperparameters were tuned with the goal of increasing the accuracy on validation data and increasing the minimal distance between each embedding vector and its closest neighbor (supposedly equivalent to the robustness of the model). Both measures (accuracy scalar and min distance histogram) were logged to TensorBoard. Eventually, hyperparameters with the magnitudes (rough values) `alpha=1e-1, beta=2e-4, gamma=5e-4` seemed to be appropriate. These values were found by looking at the effect that each part of the loss has on the total loss term. That way alpha could be set to have a share of ~50%, beta 25%, and gamma 25%.
+
+Some noteworthy submissions are ([resnet-base-newcoulxn128x5em4x2repl](https://github.com/Simsso/NIPS-2018-Adversarial-Vision-Challenge/commit/778ac14e0b4a7af41252496799f3c5673532591a), [resnet-base-parallel3x16x64x128](https://github.com/Simsso/NIPS-2018-Adversarial-Vision-Challenge/commit/9e1eb04ddcc3932170b05d0293309cead9117ebd)).
