@@ -43,3 +43,6 @@ Compression of the activations after layer `xxx` (1) disabled, (2) with a random
 
 
 Explanations: Italic accuracies are expected to match the baseline (1).
+
+![image](https://user-images.githubusercontent.com/6556307/47239695-5235da80-d3e6-11e8-8f20-69d3296362df.png)  
+_Fig.: Plot of the table above. As can be seen, the earlier layer (closer to the input) is more sensitive to PCA compression._
