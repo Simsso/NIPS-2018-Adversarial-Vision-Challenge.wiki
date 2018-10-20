@@ -59,5 +59,5 @@ _Fig.: Zoomed version of the histogram above._
 
 We did the same type of analysis for **all layers** (with 20,000 training samples, minus misclassified ones). The resulting histograms can be seen in the following figure:
 
-xxx insert figure  
+![activation_cosine_histograms](https://user-images.githubusercontent.com/6556307/47260022-a490fd00-d4b3-11e8-94fa-8017d6bb414d.png)  
 _Fig.: The histograms clearly show the gain of "classification information" with increasing depth. Samples of the same class tend to be closer to each other, the closer to the output._
