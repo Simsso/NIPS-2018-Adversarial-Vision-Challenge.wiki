@@ -56,3 +56,8 @@ _Fig.: Activations taken from the layer `act5_block3` in this [commit](https://g
 
 ![act5_block3_hist_zoomed](https://user-images.githubusercontent.com/6556307/47259058-8b348480-d4a4-11e8-9eb9-126c961eb9b6.png)  
 _Fig.: Zoomed version of the histogram above._
+
+We did the same type of analysis for **all layers** (with 20,000 training samples, minus misclassified ones). The resulting histograms can be seen in the following figure:
+
+xxx insert figure  
+_Fig.: The histograms clearly show the gain of "classification information" with increasing depth. Samples of the same class tend to be closer to each other, the closer to the output._
