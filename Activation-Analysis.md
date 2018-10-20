@@ -1,6 +1,6 @@
 This wiki page contains information about the analysis of activations of a pre-trained ALP-ResNet.
 
-### Overview
+### Layer Overview
 
 | # | Name | Shape | Size | Description |
 | ---:| --- | ---:| ---:| --- |
@@ -46,3 +46,13 @@ Explanations: Italic accuracies are expected to match the baseline (1).
 
 ![image](https://user-images.githubusercontent.com/6556307/47239695-5235da80-d3e6-11e8-8f20-69d3296362df.png)  
 _Fig.: Plot of the table above. As can be seen, the earlier layer (closer to the input) is more sensitive to PCA compression._
+
+### Cosine Similarity
+
+Tiny ImageNet contains samples labeled with 200 different classes. We store the activations induced by 74,246 correctly classified training samples and compute the cosine similarity between those vectors and a single activation chosen from this matrix.
+
+![act5_block3_hist](https://user-images.githubusercontent.com/6556307/47259051-5d4f4000-d4a4-11e8-85c9-0469e1c87207.png)  
+_Fig.: Activations taken from the layer `act5_block3` in this [commit](https://github.com/Simsso/NIPS-2018-Adversarial-Vision-Challenge/commit/5d1a40f9c37f86b107ed592524a12335c5a1f73e). The unimodal distribution shows where the cosine similarities are in general. The red histogram shows the similarity of labels of the same class as the sample that is being compared to the activations. It can be seen that samples of the same class tend to induce activation vectors with higher cosine similarities among each other._
+
+![act5_block3_hist_zoomed](https://user-images.githubusercontent.com/6556307/47259058-8b348480-d4a4-11e8-9eb9-126c961eb9b6.png)  
+_Fig.: Zoomed version of the histogram above._
