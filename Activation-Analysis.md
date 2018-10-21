@@ -61,3 +61,9 @@ We did the same type of analysis for **all layers** (with 20,000 training sample
 
 ![activation_cosine_histograms](https://user-images.githubusercontent.com/6556307/47260022-a490fd00-d4b3-11e8-94fa-8017d6bb414d.png)  
 _Fig.: The histograms clearly show the gain of "classification information" with increasing depth. Samples of the same class tend to be closer to each other, the closer to the output._
+
+### Cosine Distance for Compressed Activations
+Compressing the activations of the layer `act5_block3` with a PCA and computing the same histogram as above (for different compression levels).
+
+![pca_histograms](https://user-images.githubusercontent.com/6556307/47267383-5f1c1080-d543-11e8-835f-de0661ce4888.png)  
+_Fig.: The layer output vector size is 4096. Here we compare the cosine similarity of a randomly chosen sample from the dataset with all other vectors after applying a PCA reducing to the named dimensionality (4096, 2048, 1024, ..., 8). In can be seen that the similarity of samples of the same class still holds for compression levels up down to 32._
