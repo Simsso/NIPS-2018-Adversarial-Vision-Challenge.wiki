@@ -109,6 +109,9 @@ with tf.Session() as session:
     print("Accuracy on validation set: {:.4}%".format(accuracy * 100))
 ```
 
+### Commands
+* **List uninitialized variables**: `sess.run(tf.report_uninitialized_variables())`
+
 ### Links
 * [Gradient manipulation](https://stackoverflow.com/a/43948872)
 * [PReLU implementation](https://stackoverflow.com/a/40264459/3607984)
