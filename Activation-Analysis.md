@@ -1,4 +1,22 @@
-This wiki page contains information about the analysis of activations of a pre-trained ALP-ResNet.
+This wiki page contains information about the analysis of activations of our models.
+
+## Baseline ResNet
+
+### Layer Overview
+| # | Name | Shape | Size | Description |
+| ---:| --- | ---:| ---:| --- |
+| 0 | `act0_raw_input` | 64x64x3 | 12,288 | |
+| 1 | `act1_processed_imgs` | 64x64x3 | 12,288 | |
+| 2 | `act2_first_conv` | 64x64x64 | 262,144 | |
+| 3 | `act3_block1` | 64x64x64 | 262,144 | |
+| 4 | `act4_block2` | 32x32x128 | 131,072 | |
+| 5 | `act5_block3` | 16x16x256 | 65,536 | |
+| 6 | `act6_block4` | 8x8x512 | 32,768 | |
+| 7 | `act7_block4_postact` | 8x8x512 | 32,768 | |
+| 8 | `act8_global_avg` | 512 | 512 | |
+| 9 | `act9_logits` | 200 | 200 | |
+
+## ALP ResNet
 
 ### Layer Overview
 
