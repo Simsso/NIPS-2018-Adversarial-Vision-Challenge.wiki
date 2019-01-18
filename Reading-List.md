@@ -18,6 +18,13 @@ It appears that reading the papers from last year's challenge will provide us wi
 * 🥉 **[JPEG compression](https://arxiv.org/abs/1705.02900)** as a preprocessing step. In general, _non-fancy_ preprocessing might prove effective and we should have an open mind here.
 * 🥉 **[Stanford student pre-trained Inception v3 classifier](http://cs231n.stanford.edu/reports/2017/pdfs/928.pdf)**
 
+### NeurIPS 2018
+* **[Sparse DNNs with Improved Adversarial Robustness](https://papers.nips.cc/paper/7308-sparse-dnns-with-improved-adversarial-robustness.pdf)**
+* **[Hessian-based Analysis of Large Batch Training and
+Robustness to Adversaries](https://papers.nips.cc/paper/7743-hessian-based-analysis-of-large-batch-training-and-robustness-to-adversaries.pdf)**
+* **[Adversarial Examples that Fool both Computer
+Vision and Time-Limited Humans](https://papers.nips.cc/paper/7647-adversarial-examples-that-fool-both-computer-vision-and-time-limited-humans.pdf)**
+
 ## Code
 * 🥇 **2017 NIPS attack 1. place** targeted and un-targeted [Momentum](https://github.com/dongyp13/Non-Targeted-Adversarial-Attacks)
 * 🥈 **2017 NIPS defense 2. place** [Mitigating Adversarial Effects Through Randomization](https://github.com/cihangxie/NIPS2017_adv_challenge_defense) (TensorFlow)
